@@ -1,9 +1,10 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Icon, Logo } from "./icons";
 import PricingSection from "./ui/pricing-section";
+import CurvedLensCarousel from "./ui/3d-curved-carousel";
 const stories = [
   {
     id: "forest",
@@ -51,49 +52,22 @@ const stories = [
     color: "brown",
   },
 ];
+const storySlides = stories.map((story) => ({
+  title: story.title,
+  kicker: story.genre,
+  caption: story.line,
+  image: story.image,
+  alt: `${story.genre.toLowerCase()} story concept: ${story.title}`,
+}));
 export default function Landing({ studioUrl }: { studioUrl: string }) {
   const [menu, setMenu] = useState(false);
-  const [story, setStory] = useState<(typeof stories)[number] | null>(null);
   const [format, setFormat] = useState<"short" | "long">("short");
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const trigger = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!story) return;
-    closeRef.current?.focus();
-    const old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setStory(null);
-      if (e.key === "Tab") {
-        const buttons = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            ".story-modal a,.story-modal button",
-          ),
-        );
-        const first = buttons[0],
-          last = buttons[buttons.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", key);
-    return () => {
-      document.body.style.overflow = old;
-      document.removeEventListener("keydown", key);
-      trigger.current?.focus({ preventScroll: true });
-    };
-  }, [story]);
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div inert={!!story}>
+      <div>
         <div className="hero-world">
           <header className="site-header">
             <Link href="/" aria-label="VidLash home">
@@ -171,53 +145,17 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               id="stories"
               aria-label="Story concept previews"
             >
-              <div
-                className="story-carousel"
-                role="region"
-                aria-label="Scroll to explore story concepts"
-                tabIndex={0}
-              >
-                <div className="story-row">
-                  {stories.map((s, i) => (
-                    <button
-                      key={s.id}
-                      className={`story-card story-card-${i}`}
-                      onClick={() => {
-                        trigger.current = document.activeElement as HTMLElement;
-                        setStory(s);
-                      }}
-                      aria-label={`Explore ${s.title} story concept`}
-                    >
-                      <img
-                        src={s.image}
-                        alt=""
-                        fetchPriority={i < 3 ? "high" : "auto"}
-                      />
-                      <span className="story-vignette" />
-                      <span className="story-top">
-                        <span>{s.genre}</span>
-                        <span className="story-play">
-                          <Icon name="play" size={13} />
-                        </span>
-                      </span>
-                      <span className="story-overlay">
-                        <span className="story-caption">{s.line}</span>
-                        <span className="story-bottom">
-                          <span>{s.title}</span>
-                          <small>{s.duration}</small>
-                        </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="showcase-note">
-                <span className="tiny-star">✳</span> Different worlds. Same
-                starting point: an idea.
-                <span className="concept-label">
-                  ILLUSTRATIVE STORY CONCEPTS
-                </span>
-              </div>
+              <CurvedLensCarousel
+                slides={storySlides}
+                label="VIDLASH STORY CONCEPTS"
+                background="transparent"
+                ink="#211a17"
+                height="360px"
+                photosOnly
+                autoScroll
+                bend={0.55}
+                className="hero-lens-carousel"
+              />
             </section>
           </main>
         </div>
@@ -497,54 +435,6 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           </div>
         </footer>
       </div>
-      {story && (
-        <div className="story-modal-backdrop" onClick={() => setStory(null)}>
-          <section
-            className="story-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="story-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              ref={closeRef}
-              className="modal-close"
-              aria-label="Close story concept"
-              onClick={() => setStory(null)}
-            >
-              <Icon name="close" />
-            </button>
-            <div className="modal-story-image">
-              <img
-                src={story.image}
-                alt={`${story.genre.toLowerCase()} story mood board`}
-              />
-              <span>{story.line}</span>
-            </div>
-            <div className="modal-story-copy">
-              <span className="eyebrow">{story.genre} · STORY CONCEPT</span>
-              <h2 id="story-title">{story.title}</h2>
-              <p>
-                A little inspiration for your next story. Start with this mood,
-                take it somewhere new, and make every scene your own.
-              </p>
-              <p className="concept-disclaimer">
-                Illustrative artwork and sample captions. This is a story
-                concept, not a generated video.
-              </p>
-              <Link
-                className="button"
-                href={studioUrl.startsWith("#") ? "#features" : studioUrl}
-                onClick={() => setStory(null)}
-              >
-                {studioUrl.startsWith("#")
-                  ? "Explore the features"
-                  : "Make a story like this"}
-              </Link>
-            </div>
-          </section>
-        </div>
-      )}
     </>
   );
 }

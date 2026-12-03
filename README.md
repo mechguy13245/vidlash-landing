@@ -26,9 +26,9 @@ Do not put secret API keys into `NEXT_PUBLIC_` variables.
 
 ## Included
 
-- Responsive floating navigation, original cinematic hero, swipeable story concept cards.
+- Responsive floating navigation, original cinematic hero, a curved, automatically scrolling photo carousel.
 - Product benefits, interactive short/long format switcher, responsive pricing, final CTA and footer.
-- Keyboard-accessible concept dialogs with focus trapping and Escape dismissal.
+- Drag and keyboard carousel navigation, pause on hover/focus, and reduced-motion support.
 - Local artwork and fonts, branded favicon, social metadata, reduced-motion support.
 
 This is a frontend product preview. The sample cards are illustrative concepts, not rendered AI videos. This repository contains no app screens, AI calls, account flows, lead collection, payments, or server-side data storage. The existing studio can be connected with `NEXT_PUBLIC_STUDIO_URL` later.

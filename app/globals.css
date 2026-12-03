@@ -3511,3 +3511,179 @@ h1 span {
     padding-top: 10px;
   }
 }
+
+/* Curved-lens carousel preview: retain the hero's rose canvas and typography. */
+.story-showcase:has(.hero-lens-carousel) {
+  max-width: 1440px;
+  padding-inline: 0;
+  margin-top: 24px;
+}
+.hero-lens-carousel.clc-root {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.hero-lens-carousel .clc-title {
+  font-family: var(--display);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  max-width: 540px;
+}
+.hero-lens-carousel .clc-copy {
+  bottom: 77px;
+  max-width: min(520px, 65%);
+}
+.hero-lens-carousel .clc-kicker {
+  color: var(--red);
+  opacity: 1;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.hero-lens-carousel .clc-cap {
+  font-size: 14px;
+  margin-top: 12px;
+  max-width: none;
+}
+.hero-lens-carousel .clc-top {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  top: 10px;
+}
+.hero-lens-carousel .clc-btn {
+  background: #f8ece2c9;
+  border-color: #c6a092;
+  box-shadow: 0 4px 15px #6d3d3010;
+  backdrop-filter: blur(8px);
+}
+.hero-lens-carousel .clc-btn:hover {
+  background: #fff4e7;
+  border-color: #a57664;
+}
+.hero-lens-carousel .clc-ctl {
+  bottom: 35px;
+}
+.clc-explore {
+  position: absolute;
+  left: clamp(20px, 4vw, 48px);
+  bottom: 27px;
+  background: transparent;
+  border-bottom: 1px solid #ad7c6b;
+  color: #7f3e37;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.clc-explore:hover {
+  color: var(--red);
+}
+.story-showcase:has(.hero-lens-carousel) .showcase-note {
+  margin-top: 5px;
+  padding-inline: 20px;
+}
+.hero-lens-carousel .clc-grain {
+  opacity: 0.025;
+}
+.hero-lens-carousel .clc-fallback {
+  top: 39%;
+  width: 190px;
+  height: 237px;
+  aspect-ratio: 4/5;
+}
+@media (max-width: 900px) {
+  .hero-lens-carousel .clc-copy {
+    max-width: 65%;
+  }
+  .hero-lens-carousel .clc-title {
+    font-size: 36px;
+    letter-spacing: -1.6px;
+  }
+  .story-showcase:has(.hero-lens-carousel) {
+    margin-top: 25px;
+  }
+}
+@media (max-width: 640px) {
+  .hero-lens-carousel.clc-root {
+    height: 540px !important;
+  }
+  .hero-lens-carousel .clc-title {
+    font-size: 29px;
+    letter-spacing: -1.4px;
+    max-width: 100%;
+  }
+  .hero-lens-carousel .clc-copy {
+    left: 23px;
+    right: 23px;
+    max-width: none;
+    bottom: 128px;
+  }
+  .hero-lens-carousel .clc-kicker {
+    margin-bottom: 7px;
+    font-size: 9px;
+  }
+  .hero-lens-carousel .clc-cap {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .hero-lens-carousel .clc-top {
+    left: 23px;
+    right: 23px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    top: 7px;
+  }
+  .hero-lens-carousel .clc-ctl {
+    left: 23px;
+    right: 23px;
+    bottom: 20px;
+    gap: 15px;
+  }
+  .hero-lens-carousel .clc-bar {
+    width: 60px;
+  }
+  .hero-lens-carousel .clc-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .hero-lens-carousel .clc-count {
+    font-size: 10px;
+  }
+  .clc-explore {
+    left: 23px;
+    bottom: 84px;
+    font-size: 11px;
+  }
+  .hero-lens-carousel .clc-fallback {
+    top: 35%;
+  }
+  .story-showcase:has(.hero-lens-carousel) .showcase-note {
+    margin-top: 0;
+  }
+  .story-showcase:has(.hero-lens-carousel) {
+    margin-top: 25px;
+  }
+}
+
+/* Photo-only hero carousel: imagery is contained below the hero copy. */
+.hero-lens-carousel.clc-photos-only {
+  height: 360px !important;
+}
+.story-showcase:has(.clc-photos-only) {
+  margin-top: 25px;
+  padding-bottom: 30px;
+}
+.hero-lens-carousel.clc-photos-only .clc-fallback {
+  top: 50%;
+  width: 230px;
+  height: 288px;
+}
+@media (max-width: 640px) {
+  .hero-lens-carousel.clc-photos-only {
+    height: 300px !important;
+  }
+  .story-showcase:has(.clc-photos-only) {
+    margin-top: 23px;
+    padding-bottom: 24px;
+  }
+  .hero-lens-carousel.clc-photos-only .clc-fallback {
+    width: 180px;
+    height: 225px;
+  }
+}
