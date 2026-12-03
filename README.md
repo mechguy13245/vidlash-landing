@@ -27,7 +27,7 @@ Do not put secret API keys into `NEXT_PUBLIC_` variables.
 ## Included
 
 - Responsive floating navigation, original cinematic hero, swipeable story concept cards.
-- Product features, workflow, interactive short/long format switcher, FAQ, responsive pricing, final CTA and footer.
+- Product benefits, interactive short/long format switcher, responsive pricing, final CTA and footer.
 - Keyboard-accessible concept dialogs with focus trapping and Escape dismissal.
 - Local artwork and fonts, branded favicon, social metadata, reduced-motion support.
 

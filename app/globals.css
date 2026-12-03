@@ -3501,3 +3501,13 @@ h1 span {
     font-size: 9px;
   }
 }
+
+/* The format section now follows the product benefits directly. */
+.why-section + .format-section {
+  padding-top: 30px;
+}
+@media (max-width: 700px) {
+  .why-section + .format-section {
+    padding-top: 10px;
+  }
+}

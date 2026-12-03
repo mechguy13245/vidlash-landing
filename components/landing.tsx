@@ -51,28 +51,6 @@ const stories = [
     color: "brown",
   },
 ];
-const faqs = [
-  [
-    "What is VidLash?",
-    "VidLash is an AI story video studio for short-form and long-form storytelling. Start with an idea or a script, choose a visual direction, and build a story through scenes, narration, and captions.",
-  ],
-  [
-    "Can I make both short and long videos?",
-    "Yes. VidLash is being designed for vertical stories for Reels, TikTok, and YouTube Shorts, as well as landscape stories for YouTube and longer narratives. Choose the format that suits your story.",
-  ],
-  [
-    "Do I have to appear on camera?",
-    "No. The workflow is built around your story. Visual scenes, narration, and captions let you make videos without filming yourself.",
-  ],
-  [
-    "Can I change the script and visual style?",
-    "The studio frontend lets you edit your script, organize scenes, and explore different caption styles. AI generation and voice options will be connected as the product develops.",
-  ],
-  [
-    "Is the AI generator live yet?",
-    "This is the VidLash product preview. You can explore the story concepts, product features, and formats on this landing page. Live AI video generation, accounts, and billing are not connected yet.",
-  ],
-];
 export default function Landing({ studioUrl }: { studioUrl: string }) {
   const [menu, setMenu] = useState(false);
   const [story, setStory] = useState<(typeof stories)[number] | null>(null);
@@ -128,9 +106,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             >
               {[
                 ["#features", "Features"],
-                ["#how-it-works", "How it works"],
                 ["#formats", "Formats"],
-                ["#faq", "FAQs"],
                 ["#pricing", "Pricing"],
               ].map(([href, text]) => (
                 <a key={href} href={href} onClick={() => setMenu(false)}>
@@ -355,167 +331,6 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             </article>
           </div>
         </section>
-        <section className="section toolkit-section">
-          <div className="section-heading split-heading">
-            <div>
-              <span className="eyebrow">YOUR VERY OWN STORY DEPARTMENT</span>
-              <h2>
-                FROM “WHAT IF”
-                <br />
-                TO <span>“WATCH THIS.”</span>
-              </h2>
-            </div>
-            <p>
-              All the moving parts of a good story.
-              <br />
-              One place to put them together.
-            </p>
-          </div>
-          <div className="toolkit-grid">
-            <article className="tool-card feature-script">
-              <div className="tool-content">
-                <span className="tool-icon">
-                  <Icon name="text" />
-                </span>
-                <h3>Words become worlds.</h3>
-                <p>
-                  Bring an idea or your own script. Build a narrative with a
-                  beginning, a middle, and a reason to keep watching.
-                </p>
-              </div>
-              <div className="script-visual">
-                <span>YOUR PROMPT</span>
-                <p>A city where nobody remembers yesterday.</p>
-                <div className="script-result">
-                  <span>SCENE 01</span>
-                  <p>
-                    At 6:00 a.m., the city wakes.
-                    <br />
-                    For the very first time. Again.
-                  </p>
-                  <i />
-                </div>
-              </div>
-            </article>
-            <article className="tool-card feature-scenes">
-              <div className="tool-content">
-                <span className="tool-icon">
-                  <Icon name="image" />
-                </span>
-                <h3>A look that tells the story.</h3>
-                <p>
-                  Explore visual directions for every scene. Keep the mood
-                  consistent from your opening shot to the last frame.
-                </p>
-              </div>
-              <div className="visual-stack">
-                <img
-                  src="/images/city.jpg"
-                  alt="Cinematic city story concept"
-                />
-                <img src="/images/space.jpg" alt="Space story concept" />
-                <img src="/images/forest.jpg" alt="Forest story concept" />
-                <span>SET THE SCENE.</span>
-              </div>
-            </article>
-            <article className="tool-card feature-voice">
-              <div className="tool-content">
-                <span className="tool-icon">
-                  <Icon name="sound" />
-                </span>
-                <h3>Find the voice of your story.</h3>
-                <p>
-                  Plan a voiceover, bring in a soundtrack, and give the quiet
-                  moments just as much room as the big ones.
-                </p>
-              </div>
-              <div className="voice-visual">
-                <div className="voice-circle">
-                  <Icon name="sound" size={29} />
-                </div>
-                <div className="sound-bars">
-                  {Array.from({ length: 31 }, (_, i) => (
-                    <i
-                      key={i}
-                      style={{
-                        height: `${12 + ((i * 17 + 7) % 46)}px`,
-                        animationDelay: `${i * 0.07}s`,
-                      }}
-                    />
-                  ))}
-                </div>
-                <span>“And that’s where our story begins.”</span>
-              </div>
-            </article>
-            <article className="tool-card feature-edit">
-              <div className="tool-content">
-                <span className="tool-icon">
-                  <Icon name="sliders" />
-                </span>
-                <h3>The little details? Yours.</h3>
-                <p>
-                  Change a line. Move a scene. Make the captions louder or let
-                  the imagery breathe. Good stories need a little fine-tuning.
-                </p>
-              </div>
-              <div className="caption-visual">
-                <span>MAKE IT</span>
-                <b>your kind</b>
-                <em>of story.</em>
-                <div>
-                  <span>CAPTIONS</span>
-                  <i />
-                  <span>Aa</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section className="process-section section" id="how-it-works">
-          <div className="section-heading centered">
-            <span className="eyebrow">NO FILM DEGREE REQUIRED</span>
-            <h2>
-              THREE STEPS.
-              <br />
-              <span>ONE GREAT STORY.</span>
-            </h2>
-          </div>
-          <div className="process-grid">
-            {[
-              {
-                n: "01",
-                icon: "text",
-                title: "Drop the idea.",
-                text: "Write a prompt, paste a script, or start with one of those ideas you can’t stop thinking about.",
-              },
-              {
-                n: "02",
-                icon: "image",
-                title: "Make it yours.",
-                text: "Pick the format, find the visual style, and shape your scenes. This is where your story gets its character.",
-              },
-              {
-                n: "03",
-                icon: "film",
-                title: "Let it out.",
-                text: "Review the story, make your final edits, and get it ready for the screen it was made for.",
-              },
-            ].map((s) => (
-              <article key={s.n}>
-                <span className="process-number">{s.n}</span>
-                <div className="process-icon">
-                  <Icon name={s.icon} size={25} />
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-          <Link className="button" href={studioUrl}>
-            Let’s make something
-            <Icon name="spark" size={18} />
-          </Link>
-        </section>
         <section className="section format-section" id="formats">
           <div className="format-copy">
             <span className="eyebrow">
@@ -626,35 +441,6 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             </span>
           </div>
         </section>
-        <section className="section faq-section" id="faq">
-          <div className="faq-intro">
-            <span className="eyebrow">A FEW THINGS YOU MIGHT BE WONDERING</span>
-            <h2>
-              GOOD
-              <br />
-              <span>QUESTIONS.</span>
-            </h2>
-            <p>
-              Here’s a little more about the stories,
-              <br />
-              the studio, and what’s coming next.
-            </p>
-            <span className="faq-star">✳</span>
-          </div>
-          <div className="faq-list">
-            {faqs.map(([q, a]) => (
-              <details key={q}>
-                <summary>
-                  {q}
-                  <span>
-                    <Icon name="plus" size={19} />
-                  </span>
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
         <PricingSection studioUrl={studioUrl} />
         <section className="closing-section" id="get-started">
           <span className="closing-asterisk">✳</span>
@@ -698,8 +484,6 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <div>
                 <h3>GET INSPIRED</h3>
                 <a href="#stories">Story concepts</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#faq">Questions & answers</a>
               </div>
             </div>
           </div>
