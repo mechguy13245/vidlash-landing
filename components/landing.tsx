@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon, Logo } from "./icons";
+import PricingSection from "./ui/pricing-section";
 const stories = [
   {
     id: "forest",
@@ -130,6 +131,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                 ["#how-it-works", "How it works"],
                 ["#formats", "Formats"],
                 ["#faq", "FAQs"],
+                ["#pricing", "Pricing"],
               ].map(([href, text]) => (
                 <a key={href} href={href} onClick={() => setMenu(false)}>
                   {text}
@@ -653,6 +655,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             ))}
           </div>
         </section>
+        <PricingSection studioUrl={studioUrl} />
         <section className="closing-section" id="get-started">
           <span className="closing-asterisk">✳</span>
           <span className="eyebrow">THAT IDEA YOU’VE BEEN SITTING ON?</span>
@@ -690,6 +693,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                 <Link href={studioUrl}>Start a story</Link>
                 <a href="#features">Features</a>
                 <a href="#formats">Video formats</a>
+                <a href="#pricing">Pricing</a>
               </div>
               <div>
                 <h3>GET INSPIRED</h3>

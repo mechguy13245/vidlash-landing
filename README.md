@@ -27,7 +27,7 @@ Do not put secret API keys into `NEXT_PUBLIC_` variables.
 ## Included
 
 - Responsive floating navigation, original cinematic hero, swipeable story concept cards.
-- Product features, workflow, interactive short/long format switcher, FAQ, final CTA and footer.
+- Product features, workflow, interactive short/long format switcher, FAQ, responsive pricing, final CTA and footer.
 - Keyboard-accessible concept dialogs with focus trapping and Escape dismissal.
 - Local artwork and fonts, branded favicon, social metadata, reduced-motion support.
 
@@ -42,3 +42,9 @@ npm run build
 ```
 
 See [design notes](docs/design-notes.md) for sources and branding.
+
+## Pricing component
+
+The supplied three-plan pricing component is integrated at `components/ui/pricing-section.tsx`, with shared Card and TimelineContent helpers in `components/ui/`. It uses the existing global CSS and VidLash palette instead of introducing Tailwind preflight or replacing the site's styling. TypeScript is already configured. Motion, Lucide, and NumberFlow are installed through npm.
+
+Monthly prices are $99, $499, and $999. Annual billing is calculated in cents as 12 months less 20%: $950.40, $4,790.40, and $9,590.40. These are total annual charges, labeled `/year`. The pricing section remains a product preview with no checkout or payment backend. All plan buttons use `NEXT_PUBLIC_STUDIO_URL` when configured, or the landing page's closing section otherwise.
