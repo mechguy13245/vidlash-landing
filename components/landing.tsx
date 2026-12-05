@@ -8,16 +8,16 @@ import CurvedLensCarousel from "./ui/3d-curved-carousel";
 const stories = [
   {
     id: "forest",
-    title: "How photosynthesis works",
+    title: "A gadget cat explains photosynthesis",
     genre: "BIOLOGY",
     image: "/images/forest.jpg",
-    line: "Every leaf is a tiny solar panel.",
+    line: "Every leaf is a tiny solar panel. You’re welcome.",
     duration: "00:30",
     color: "green",
   },
   {
     id: "space",
-    title: "How GPS finds you",
+    title: "A tech wizard explains GPS",
     genre: "PHYSICS",
     image: "/images/space.jpg",
     line: "Four satellites, one tiny timing trick.",
@@ -26,25 +26,25 @@ const stories = [
   },
   {
     id: "city",
-    title: "How the internet reaches you",
+    title: "A sarcastic dad explains the internet",
     genre: "TECH",
     image: "/images/city.jpg",
-    line: "Your request just crossed an ocean.",
+    line: "No, the cloud is not an actual cloud.",
     duration: "00:30",
     color: "pink",
   },
   {
     id: "ocean",
-    title: "The water cycle",
+    title: "A rooftop vigilante explains the water cycle",
     genre: "EARTH SCIENCE",
     image: "/images/ocean.jpg",
-    line: "The water you drink is very, very old.",
+    line: "That glass of water? A dinosaur drank it first.",
     duration: "00:45",
     color: "ocean",
   },
   {
     id: "mountain",
-    title: "How mountains form",
+    title: "A tired geologist explains mountains",
     genre: "GEOLOGY",
     image: "/images/mountain.jpg",
     line: "Two plates collide. Very, very slowly.",
@@ -90,7 +90,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             </nav>
             <div className="header-actions">
               <Link className="button button-small" href={studioUrl}>
-                {studioUrl.startsWith("#") ? "Explore VidLash" : "Open studio"}
+                {studioUrl.startsWith("#") ? "See it work" : "Make a video"}
               </Link>
               <button
                 className="menu-button"
@@ -106,38 +106,38 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           <main id="main">
             <section className="hero" aria-labelledby="hero-title">
               <span className="hero-kicker">
-                <span className="asterisk">✳</span> AI EXPLAINER VIDEOS.
-                CHARACTER-LED.
+                <span className="asterisk">✳</span> A SARCASTIC DAD EXPLAINS
+                DOCKER
               </span>
               <h1 id="hero-title">
-                ANY TOPIC.
+                TEACH ANYTHING.
                 <br />
-                <span>NOW EXPLAINED.</span>
+                <span>GET WATCHED.</span>
               </h1>
               <p className="hero-description">
-                Type a topic. Get a short video taught by a character.
-                <br className="mobile-break" /> Script, voice, lip-synced
-                <br className="desktop-break" /> scenes, and captions. Edit any
-                step, then download the MP4.
+                Type a topic. Pick a character. Get a scroll-stopping
+                <br className="mobile-break" /> 60-second explainer, voiced,
+                <br className="desktop-break" /> lip-synced, and captioned.
+                Nobody has to know you didn’t film it.
               </p>
               <div className="hero-actions">
                 <Link className="button" href={studioUrl}>
-                  Explain a topic
+                  Make my first video
                   <Icon name="spark" size={18} />
                 </Link>
                 <a className="watch-button" href="#stories">
                   <span>
                     <Icon name="play" size={15} />
                   </span>
-                  See topic ideas
+                  See what it makes
                 </a>
               </div>
               <div className="hero-note">
-                <span>30–60 SECONDS</span>
+                <span>NO CAMERA</span>
                 <i />
-                <span>9:16 VERTICAL</span>
+                <span>NO EDITING</span>
                 <i />
-                <span>AUTO CAPTIONS</span>
+                <span>NO VOICEOVER</span>
               </div>
             </section>
             <section
@@ -160,7 +160,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           </main>
         </div>
         <div className="platform-strip">
-          <span>BUILT FOR THE SCROLL</span>
+          <span>MADE FOR THE FEED</span>
           <div>
             <span className="platform-logo youtube">
               <b>▶</b>YouTube
@@ -176,20 +176,20 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               Shorts
             </span>
           </div>
-          <span>ONE TOPIC. SIXTY SECONDS.</span>
+          <span>HOOKED IN ONE SECOND. DONE IN SIXTY.</span>
         </div>
         <section className="section why-section" id="features">
           <div className="section-heading centered">
-            <span className="eyebrow">LESS EDITING. MORE EXPLAINING.</span>
+            <span className="eyebrow">HOW IT WORKS</span>
             <h2>
-              A WHOLE EXPLAINER.
+              TOPIC IN.
               <br />
-              <span>WITHOUT THE WHOLE PRODUCTION.</span>
+              <span>VIDEO OUT.</span>
             </h2>
             <p>
-              Dry topics deserve better than a slide deck.
+              No timeline. No camera. No voice actor.
               <br />
-              Every step lives on one canvas, from the topic to the final MP4.
+              Just type the thing you wish people understood.
             </p>
           </div>
           <div className="reason-grid">
@@ -206,34 +206,34 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                   <div className="paper-line short" />
                   <span className="paper-caret" />
                 </div>
-                <span className="art-sticker">HOOK FIRST.</span>
+                <span className="art-sticker">OKAY, THAT’S A HOOK.</span>
               </div>
               <span className="card-eyebrow">THE SCRIPT</span>
-              <h3>One topic is all it takes.</h3>
+              <h3>It writes the hook for you.</h3>
               <p>
-                Pick a length and a tone: funny, ELI5, fast-paced, or
-                storytelling. Get a hook-first script in short scenes, then edit
-                every line.
+                The first second decides if they stay. Pick funny, ELI5,
+                fast-paced, or story mode, and get a script built to keep
+                thumbs still. Change any line you want.
               </p>
             </article>
             <article className="reason-card">
               <div className="reason-art look-art">
                 <div className="look-mini look-one">
                   <img src="/images/mountain.jpg" alt="Character preset example" />
-                  <span>PRESETS</span>
+                  <span>PICK ONE</span>
                 </div>
                 <div className="look-mini look-two">
                   <img src="/images/forest.jpg" alt="Your own character example" />
-                  <span>YOUR OWN</span>
+                  <span>UPLOAD YOURS</span>
                 </div>
                 <span className="look-plus">✳</span>
               </div>
-              <span className="card-eyebrow">THE TEACHER</span>
-              <h3>Pick who does the talking.</h3>
+              <span className="card-eyebrow">THE CHARACTER</span>
+              <h3>Someone they’ll actually listen to.</h3>
               <p>
-                Choose an original character, like a wise tech wizard or a
-                sarcastic dad, or upload your own. Pair it with a voice that
-                fits.
+                A sarcastic dad. A gadget cat. A brooding rooftop vigilante. A
+                wise tech wizard. Pick one, or upload your own, and give it the
+                perfect voice.
               </p>
             </article>
             <article className="reason-card">
@@ -250,7 +250,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                       src="/images/ocean.jpg"
                       alt="Ocean scene in an illustrative explainer"
                     />
-                    <span>it all starts here.</span>
+                    <span>a dinosaur drank this.</span>
                   </div>
                   <div className="mini-tracks">
                     <span />
@@ -263,11 +263,11 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                 </div>
               </div>
               <span className="card-eyebrow">THE SCENES</span>
-              <h3>Fix one scene, not the whole video.</h3>
+              <h3>One bad scene? Redo just that one.</h3>
               <p>
-                Every scene gets its own voice, visual, and talking clip. If
-                one looks off, regenerate just that one. Captions come baked
-                in.
+                Every scene gets its own voice, visuals, and talking clip.
+                Don’t love one? Remake it and keep the rest. Captions pop in
+                word by word, the way the feed likes them.
               </p>
             </article>
           </div>
@@ -275,7 +275,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
         <section className="section format-section" id="formats">
           <div className="format-copy">
             <span className="eyebrow">
-              SHORT-FORM NOW. LONG-FORM NEXT.
+              BUILT FOR REELS, TIKTOK & SHORTS
             </span>
             <h2>
               SOME TOPICS
@@ -285,8 +285,8 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <span>SOME NEED MORE.</span>
             </h2>
             <p>
-              Start with 30 to 60-second vertical explainers for the feed.
-              Longer YouTube explainers are on the way.
+              Today: 30 to 60-second vertical explainers, made to be watched
+              to the end. Next: long-form for YouTube.
             </p>
             <div
               className="format-tabs"
@@ -321,13 +321,13 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             >
               <h3>
                 {format === "short"
-                  ? "Made for the next scroll."
-                  : "Coming next: room to go deeper."}
+                  ? "Hook. Explain. Payoff. Done."
+                  : "Long-form is on the way."}
               </h3>
               <p>
                 {format === "short"
-                  ? "Vertical explainers for Reels, TikTok, and YouTube Shorts. A hook in the first second, four to six quick scenes, and word-by-word captions."
-                  : "Two- to five-minute landscape explainers for YouTube, with chapters and diagrams. Not available yet."}
+                  ? "A hook in the first second. Four to six fast scenes. Captions that pop word by word. Ready to post the moment it’s done."
+                  : "Two- to five-minute YouTube explainers with chapters and diagrams. Not live yet. Short-form first."}
               </p>
               <span className="format-meta">
                 {format === "short"
@@ -360,9 +360,9 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <div className="format-caption">
                 {format === "short" ? (
                   <>
-                    HOW MOUNTAINS
+                    MOUNTAINS ARE
                     <br />
-                    <em>actually form.</em>
+                    <em>a slow-motion crash.</em>
                   </>
                 ) : (
                   <>
@@ -385,26 +385,27 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
         <PricingSection studioUrl={studioUrl} />
         <section className="closing-section" id="get-started">
           <span className="closing-asterisk">✳</span>
-          <span className="eyebrow">THAT TOPIC YOU KEEP EXPLAINING?</span>
+          <span className="eyebrow">THAT THING YOU KEEP EXPLAINING?</span>
           <h2>
-            GIVE IT
-            <br />A <span>VOICE.</span>
+            MAKE IT
+            <br />
+            MAKE <span>SENSE.</span>
           </h2>
           <p>
-            The VidLash studio is on its way.
+            Type it once. Let a character teach it.
             <br />
-            Your first explainer starts here.
+            Then post it like you planned it all along.
           </p>
           <Link
             className="button button-cream"
             href={studioUrl.startsWith("#") ? "#stories" : studioUrl}
           >
             {studioUrl.startsWith("#")
-              ? "See topic ideas"
-              : "Explain a topic"}
+              ? "See what it makes"
+              : "Make my first video"}
             <Icon name="spark" size={18} />
           </Link>
-          <span className="closing-note">SIXTY SECONDS IS PLENTY.</span>
+          <span className="closing-note">NO CAMERA REQUIRED. NO DIGNITY LOST.</span>
         </section>
         <footer className="site-footer">
           <div className="footer-top">
@@ -412,19 +413,19 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <Link href="/" aria-label="VidLash home">
                 <Logo />
               </Link>
-              <p>Big topics. Short videos.</p>
+              <p>Make anything make sense.</p>
             </div>
             <div className="footer-links">
               <div>
                 <h3>THE STUDIO</h3>
-                <Link href={studioUrl}>Explain a topic</Link>
+                <Link href={studioUrl}>Make a video</Link>
                 <a href="#features">Features</a>
                 <a href="#formats">Video formats</a>
                 <a href="#pricing">Pricing</a>
               </div>
               <div>
                 <h3>GET INSPIRED</h3>
-                <a href="#stories">Topic ideas</a>
+                <a href="#stories">See what it makes</a>
               </div>
             </div>
           </div>
@@ -433,7 +434,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} VidLash.</span>
-            <span>MADE FOR THE TOPICS WORTH EXPLAINING.</span>
+            <span>MADE FOR PEOPLE WHO EXPLAIN THINGS ON THE INTERNET.</span>
             <a href="#main">Back to the beginning</a>
           </div>
         </footer>

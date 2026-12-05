@@ -19,51 +19,51 @@ const plans = [
   {
     name: "Starter",
     description:
-      "For creators and educators making their first explainers.",
+      "For creators ready to post explainers every week.",
     monthly: 99,
     features: [
-      { text: "30–60 second vertical explainers", icon: Clapperboard },
-      { text: "AI script you can edit", icon: Film },
-      { text: "Word-by-word caption styles", icon: Palette },
+      { text: "60-second explainers, start to finish", icon: Clapperboard },
+      { text: "Hook-first scripts you can rewrite", icon: Film },
+      { text: "Captions that pop word by word", icon: Palette },
     ],
-    includesTitle: "Your explainer essentials:",
+    includesTitle: "Everything you need to post:",
     includes: [
-      "Original character presets",
-      "Bring your own character",
-      "Hybrid lip-sync and single-scene regeneration",
+      "The full character lineup",
+      "Upload your own character",
+      "Lip-synced hooks and one-click scene redos",
     ],
   },
   {
     name: "Business",
-    description: "For teams publishing explainers across their channels.",
+    description: "For channels and teams that post every day.",
     monthly: 499,
     popular: true,
     features: [
-      { text: "A bigger monthly credit allowance", icon: Layers },
-      { text: "Full lip-sync scenes · coming soon", icon: Film },
-      { text: "Long-form YouTube mode · coming soon", icon: Clapperboard },
+      { text: "Way more videos every month", icon: Layers },
+      { text: "More scene redos to chase perfect", icon: Film },
+      { text: "First access to new formats", icon: Clapperboard },
     ],
     includesTitle: "Everything in Starter, plus:",
     includes: [
-      "More explainers every month",
-      "More room to regenerate scenes",
-      "Early access to new formats",
+      "Full lip-sync on every scene · soon",
+      "Long-form YouTube mode · soon",
+      "Room for a daily posting habit",
     ],
   },
   {
     name: "Enterprise",
-    description: "For larger teams running an explainer channel at scale.",
+    description: "For brands and edtech teams explaining at scale.",
     monthly: 999,
     features: [
-      { text: "Our largest credit allowance", icon: Layers },
-      { text: "Two-character conversations · coming soon", icon: Users },
-      { text: "Custom brand kits · coming soon", icon: Settings2 },
+      { text: "Our biggest monthly allowance", icon: Layers },
+      { text: "Two-character debates · soon", icon: Users },
+      { text: "Your own brand kit · soon", icon: Settings2 },
     ],
     includesTitle: "Everything in Business, plus:",
     includes: [
-      "The most explainers every month",
-      "Custom voice cloning · coming soon",
-      "Branded intros and outros · coming soon",
+      "The most videos of any plan",
+      "Your own cloned voice · soon",
+      "Branded intros and outros · soon",
     ],
   },
 ];
@@ -95,15 +95,15 @@ export default function PricingSection({
       aria-labelledby="pricing-title"
     >
       <div className="section-heading centered">
-        <span className="eyebrow">PICK YOUR PACE</span>
+        <span className="eyebrow">PRICING</span>
         <TimelineContent as="h2" customVariants={reveal}>
-          BIG IDEAS.
+          POST MORE.
           <br />
-          <span id="pricing-title">ROOM TO GROW.</span>
+          <span id="pricing-title">EXPLAIN EVERYTHING.</span>
         </TimelineContent>
         <TimelineContent as="p" animationNum={1} customVariants={reveal}>
-          Choose a plan for the topics you want to explain.
-          <br /> From your first explainer to a full publishing schedule.
+          Every plan makes complete, ready-to-post videos.
+          <br /> Bigger plans just make more of them.
         </TimelineContent>
       </div>
       <div className="pricing-switch" role="group" aria-label="Billing period">
