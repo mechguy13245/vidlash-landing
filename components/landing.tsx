@@ -1,9 +1,10 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Cloudinary already resizes these. */
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Icon, Logo } from "./icons";
 import PricingSection from "./ui/pricing-section";
-import { clip, poster } from "@/lib/showcase";
+import { clip, face, poster } from "@/lib/showcase";
 import HeroVideoCarousel, { type HeroVideo } from "./hero-video-carousel";
 import AutoplayVideo from "./autoplay-video";
 
@@ -29,6 +30,19 @@ const exampleTopics = [
   "Why planes don’t fall",
   "What is a black hole?",
 ];
+
+const scriptPreview = [
+  { tag: "HOOK", text: "Your money can have babies." },
+  { tag: "SCENE 2", text: "You earn interest on your interest." },
+  { tag: "OUTRO", text: "Start early. Let time do the work." },
+];
+
+const castFaces = [
+  { id: "6fNRT8J063A", second: 3, label: "Cartoon" },
+  { id: "5S0woo3yfyg", second: 0, label: "Clay" },
+  { id: "uSZt-kEO3a0", second: 3, label: "Presenter" },
+  { id: "MIMeRFku8RA", second: 1, label: "Cinematic" },
+] as const;
 
 const styles = [
   { id: "6fNRT8J063A", label: "3D CARTOON", from: 0 },
@@ -164,25 +178,45 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
         </div>
         <ol className="vl-steps">
           <li className="vl-step">
-            <div className="vl-step-art vl-art-type">
-              <span className="vl-art-label">TODAY’S TOPIC</span>
-              <p>
-                “How does compound interest work?”<i className="vl-caret" />
-              </p>
-              <span className="vl-art-sticker">HOOK WRITTEN ✓</span>
+            <div className="vl-step-art vl-art-type" aria-hidden="true">
+              <div className="vl-mini-input">
+                <span>How does compound interest work?</span>
+                <i className="vl-caret" />
+              </div>
+              <ul className="vl-script">
+                {scriptPreview.map((line) => (
+                  <li key={line.tag}>
+                    <b>{line.tag}</b>
+                    {line.text}
+                  </li>
+                ))}
+              </ul>
             </div>
             <span className="vl-step-num">01</span>
             <h3>Type it.</h3>
             <p>One sentence. We write the hook, the scenes and the payoff.</p>
           </li>
           <li className="vl-step">
-            <div className="vl-step-art vl-art-cast">
-              {["Sarcastic Dad", "Gadget Cat", "Tech Wizard"].map((n, i) => (
-                <span key={n} className={i === 0 ? "is-picked" : ""}>
-                  {n}
+            <div className="vl-step-art vl-art-cast" aria-hidden="true">
+              <div className="vl-faces">
+                {castFaces.map((f, i) => (
+                  <span key={f.id} className={i === 1 ? "is-picked" : ""}>
+                    <img src={face(f.id, 160, f.second)} alt="" />
+                    <small>{f.label}</small>
+                  </span>
+                ))}
+              </div>
+              <div className="vl-voice">
+                <span className="vl-voice-play">
+                  <Icon name="play" size={12} />
                 </span>
-              ))}
-              <span className="vl-upload">+ Upload yours</span>
+                <span className="vl-voice-name">Voice · Upbeat</span>
+                <span className="vl-wave">
+                  {[6, 12, 18, 10, 16, 8, 14, 20, 9, 13, 7, 15].map((h, i) => (
+                    <i key={i} style={{ height: h, animationDelay: `${i * 0.08}s` }} />
+                  ))}
+                </span>
+              </div>
             </div>
             <span className="vl-step-num">02</span>
             <h3>Cast it.</h3>
@@ -192,10 +226,18 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             <div className="vl-step-art vl-art-post">
               <div className="vl-phone">
                 <AutoplayVideo
-                  src={clip("nr_T6HCr4oM", 360, 40, 8)}
-                  poster={poster("nr_T6HCr4oM", 360, 640, 44)}
-                  aria-label="Example Short about baby kangaroos"
+                  src={clip("5S0woo3yfyg", 360, 0, 8)}
+                  poster={poster("5S0woo3yfyg", 360, 640, 0)}
+                  aria-label="Example Short: Kubernetes vs Docker"
                 />
+              </div>
+              <div className="vl-posted" aria-hidden="true">
+                {["TikTok", "Reels", "Shorts"].map((p) => (
+                  <span key={p}>
+                    <Icon name="check" size={13} />
+                    {p}
+                  </span>
+                ))}
               </div>
             </div>
             <span className="vl-step-num">03</span>

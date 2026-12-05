@@ -27,3 +27,8 @@ export function poster(id: ShowcaseId, w: number, h: number, second = 3) {
 export function clip(id: ShowcaseId, w: number, from = 0, seconds = 8) {
   return `${BASE}/so_${from},eo_${from + seconds},w_${w},q_auto,vc_auto/vidlash/showcase/${id}.mp4`;
 }
+
+/** A square crop centred on the face in a frame of the video. */
+export function face(id: ShowcaseId, size: number, second = 0) {
+  return `${BASE}/so_${second},w_${size},h_${size},c_thumb,g_face,z_0.7,q_auto,f_jpg/vidlash/showcase/${id}.jpg`;
+}
