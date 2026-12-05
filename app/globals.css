@@ -3689,3 +3689,175 @@ h1 span {
     height: 225px;
   }
 }
+
+/* Hero video carousel: the centre Short plays with sound, neighbours fan out. */
+.story-showcase:has(.hv-root) {
+  max-width: 1440px;
+  padding-inline: 0;
+  margin-top: 28px;
+  padding-bottom: 40px;
+}
+.hv-root {
+  --hv-w: 250px;
+  --hv-h: 444px;
+  --hv-gap: 225px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.hv-stage {
+  position: relative;
+  height: calc(var(--hv-h) + 20px);
+  perspective: 1400px;
+}
+.hv-card {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: var(--hv-w);
+  height: var(--hv-h);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #211a17;
+  box-shadow: 0 26px 50px -18px #4d252980;
+  transform: translateX(calc(-50% + var(--d) * var(--hv-gap)))
+    translateZ(calc(var(--ad) * -120px)) rotateY(calc(var(--d) * -14deg));
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.9, 0.1, 1),
+    opacity 0.75s ease;
+}
+.hv-card.is-active {
+  outline: 4px solid #fff8;
+  outline-offset: -4px;
+}
+.hv-card video,
+.hv-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hv-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+.hv-sound {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #0000008c;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.hv-sound:hover {
+  background: #000000bf;
+}
+.hv-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #fff;
+  background: #0000008c;
+  pointer-events: none;
+}
+.hv-bar {
+  position: absolute;
+  inset: auto 12px 12px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff40;
+}
+.hv-bar > span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.hv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+  color: #211a17;
+}
+.hv-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  width: min(420px, 62vw);
+  text-align: center;
+}
+.hv-kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #c8203a;
+}
+.hv-copy strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hv-nav {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid #211a1733;
+  border-radius: 999px;
+  color: #211a17;
+  background: #fff6;
+  cursor: pointer;
+}
+.hv-nav:hover {
+  background: #fffb;
+}
+.hv-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.hv-dots button {
+  width: 12px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #211a1740;
+  cursor: pointer;
+  transition: width 0.3s ease;
+}
+.hv-dots button.is-active {
+  width: 30px;
+  background: #211a17;
+}
+@media (max-width: 640px) {
+  .hv-root {
+    --hv-w: 196px;
+    --hv-h: 348px;
+    --hv-gap: 150px;
+  }
+}

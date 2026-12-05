@@ -4,71 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon, Logo } from "./icons";
 import PricingSection from "./ui/pricing-section";
-import CurvedLensCarousel from "./ui/3d-curved-carousel";
-import { clip, poster, type ShowcaseId } from "@/lib/showcase";
+import { clip, poster } from "@/lib/showcase";
+import HeroVideoCarousel, { type HeroVideo } from "./hero-video-carousel";
 import AutoplayVideo from "./autoplay-video";
-const stories: {
-  id: ShowcaseId;
-  title: string;
-  genre: string;
-  image: string;
-  line: string;
-  duration: string;
-  color: string;
-}[] = [
-  {
-    id: "5S0woo3yfyg",
-    title: "Kubernetes vs Docker, explained simply",
-    genre: "TECH",
-    image: poster("5S0woo3yfyg", 800, 1000, 3),
-    line: "Does Kubernetes replace Docker? No. They team up.",
-    duration: "01:07",
-    color: "green",
-  },
-  {
-    id: "6fNRT8J063A",
-    title: "A cartoon family teaches everyday English",
-    genre: "LANGUAGE",
-    image: poster("6fNRT8J063A", 800, 1000, 3),
-    line: "Short scenes, one phrase at a time.",
-    duration: "00:20",
-    color: "blue",
-  },
-  {
-    id: "MIMeRFku8RA",
-    title: "How to negotiate in English like a pro",
-    genre: "BUSINESS ENGLISH",
-    image: poster("MIMeRFku8RA", 800, 1000, 3),
-    line: "A first-class upgrade, one sentence at a time.",
-    duration: "01:09",
-    color: "pink",
-  },
-  {
-    id: "nr_T6HCr4oM",
-    title: "Why baby kangaroos never leave the pouch",
-    genre: "NATURE",
-    image: poster("nr_T6HCr4oM", 800, 1000, 44),
-    line: "The pouch is doing more than you think.",
-    duration: "00:49",
-    color: "ocean",
-  },
-  {
-    id: "uSZt-kEO3a0",
-    title: "Learn English every day",
-    genre: "LANGUAGE",
-    image: poster("uSZt-kEO3a0", 800, 1000, 3),
-    line: "Don’t say “the spider is hanging”.",
-    duration: "00:40",
-    color: "brown",
-  },
+// Every example Short, in carousel order. The centre one plays by default.
+const heroVideos: HeroVideo[] = [
+  { id: "5S0woo3yfyg", kicker: "TECH", title: "Kubernetes vs Docker, explained simply" },
+  { id: "ZsBBxUzUOG0", kicker: "TECH", title: "Docker vs Kubernetes: what’s actually the difference?" },
+  { id: "YbbX9Cf_tx0", kicker: "STORY", title: "One tiny code mistake destroyed $460 million in 45 minutes" },
+  { id: "MIMeRFku8RA", kicker: "BUSINESS ENGLISH", title: "How to negotiate in English like a pro" },
+  { id: "6fNRT8J063A", kicker: "LANGUAGE", title: "A cartoon teacher speaks everyday English" },
+  { id: "uSZt-kEO3a0", kicker: "LANGUAGE", title: "Learn English every day" },
+  { id: "e6hZ4KmvZt4", kicker: "LANGUAGE", title: "Speak English naturally" },
+  { id: "nr_T6HCr4oM", kicker: "NATURE", title: "Why baby kangaroos never leave the pouch" },
 ];
-const storySlides = stories.map((story) => ({
-  title: story.title,
-  kicker: story.genre,
-  caption: story.line,
-  image: story.image,
-  alt: `Example Short (${story.genre.toLowerCase()}): ${story.title}`,
-}));
 export default function Landing({ studioUrl }: { studioUrl: string }) {
   const [menu, setMenu] = useState(false);
   const [format, setFormat] = useState<"short" | "long">("short");
@@ -155,17 +104,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               id="stories"
               aria-label="Example Shorts"
             >
-              <CurvedLensCarousel
-                slides={storySlides}
-                label="EXAMPLE SHORTS"
-                background="transparent"
-                ink="#211a17"
-                height="360px"
-                photosOnly
-                autoScroll
-                bend={0.55}
-                className="hero-lens-carousel"
-              />
+              <HeroVideoCarousel items={heroVideos} />
             </section>
           </main>
         </div>
