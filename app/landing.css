@@ -465,3 +465,13 @@
 .vl-topic.is-dark:focus-within {
   outline-color: #fff1e6;
 }
+
+/* Breathing room now that pricing follows the dark characters band. */
+.vl-dark + .pricing-section {
+  padding-top: 110px;
+}
+@media (max-width: 640px) {
+  .vl-dark + .pricing-section {
+    padding-top: 72px;
+  }
+}
