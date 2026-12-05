@@ -1,6 +1,6 @@
 # VidLash landing
 
-A standalone Next.js landing page for VidLash, a short-form and long-form AI story video generator. This repository is separate from the `vidlash` studio app.
+A standalone Next.js landing page for VidLash, an AI tool that turns any topic into a short, character-led explainer video. This repository is separate from the `vidlash` studio app.
 
 ## Run locally
 

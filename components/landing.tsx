@@ -8,47 +8,47 @@ import CurvedLensCarousel from "./ui/3d-curved-carousel";
 const stories = [
   {
     id: "forest",
-    title: "The forest remembers",
-    genre: "FANTASY",
+    title: "How photosynthesis works",
+    genre: "BIOLOGY",
     image: "/images/forest.jpg",
-    line: "Some stories grow in the quiet.",
-    duration: "00:32",
+    line: "Every leaf is a tiny solar panel.",
+    duration: "00:30",
     color: "green",
   },
   {
     id: "space",
-    title: "The last signal",
-    genre: "SCI-FI",
+    title: "How GPS finds you",
+    genre: "PHYSICS",
     image: "/images/space.jpg",
-    line: "We thought we were alone.",
+    line: "Four satellites, one tiny timing trick.",
     duration: "00:45",
     color: "blue",
   },
   {
     id: "city",
-    title: "After the city sleeps",
-    genre: "MYSTERY",
+    title: "How the internet reaches you",
+    genre: "TECH",
     image: "/images/city.jpg",
-    line: "Every window holds a secret.",
-    duration: "00:28",
+    line: "Your request just crossed an ocean.",
+    duration: "00:30",
     color: "pink",
   },
   {
     id: "ocean",
-    title: "A world below",
-    genre: "DISCOVERY",
+    title: "The water cycle",
+    genre: "EARTH SCIENCE",
     image: "/images/ocean.jpg",
-    line: "There’s more beneath the surface.",
-    duration: "00:38",
+    line: "The water you drink is very, very old.",
+    duration: "00:45",
     color: "ocean",
   },
   {
     id: "mountain",
-    title: "The long way home",
-    genre: "ADVENTURE",
+    title: "How mountains form",
+    genre: "GEOLOGY",
     image: "/images/mountain.jpg",
-    line: "The way back was only the beginning.",
-    duration: "01:12",
+    line: "Two plates collide. Very, very slowly.",
+    duration: "01:00",
     color: "brown",
   },
 ];
@@ -57,7 +57,7 @@ const storySlides = stories.map((story) => ({
   kicker: story.genre,
   caption: story.line,
   image: story.image,
-  alt: `${story.genre.toLowerCase()} story concept: ${story.title}`,
+  alt: `${story.genre.toLowerCase()} explainer concept: ${story.title}`,
 }));
 export default function Landing({ studioUrl }: { studioUrl: string }) {
   const [menu, setMenu] = useState(false);
@@ -106,48 +106,48 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           <main id="main">
             <section className="hero" aria-labelledby="hero-title">
               <span className="hero-kicker">
-                <span className="asterisk">✳</span> AI STORIES. YOUR POINT OF
-                VIEW.
+                <span className="asterisk">✳</span> AI EXPLAINER VIDEOS.
+                CHARACTER-LED.
               </span>
               <h1 id="hero-title">
-                YOUR IDEAS.
+                ANY TOPIC.
                 <br />
-                <span>NOW IN MOTION.</span>
+                <span>NOW EXPLAINED.</span>
               </h1>
               <p className="hero-description">
-                Turn a thought into an AI story video.
-                <br className="mobile-break" /> Short, long, or somewhere
-                <br className="desktop-break" /> wonderfully in between. You
-                bring the idea. We set the scene.
+                Type a topic. Get a short video taught by a character.
+                <br className="mobile-break" /> Script, voice, lip-synced
+                <br className="desktop-break" /> scenes, and captions. Edit any
+                step, then download the MP4.
               </p>
               <div className="hero-actions">
                 <Link className="button" href={studioUrl}>
-                  Create your story
+                  Explain a topic
                   <Icon name="spark" size={18} />
                 </Link>
                 <a className="watch-button" href="#stories">
                   <span>
                     <Icon name="play" size={15} />
                   </span>
-                  Find your inspiration
+                  See topic ideas
                 </a>
               </div>
               <div className="hero-note">
-                <span>SHORT-FORM</span>
+                <span>30–60 SECONDS</span>
                 <i />
-                <span>LONG-FORM</span>
+                <span>9:16 VERTICAL</span>
                 <i />
-                <span>ALL YOU</span>
+                <span>AUTO CAPTIONS</span>
               </div>
             </section>
             <section
               className="story-showcase"
               id="stories"
-              aria-label="Story concept previews"
+              aria-label="Explainer concept previews"
             >
               <CurvedLensCarousel
                 slides={storySlides}
-                label="VIDLASH STORY CONCEPTS"
+                label="VIDLASH EXPLAINER CONCEPTS"
                 background="transparent"
                 ink="#211a17"
                 height="360px"
@@ -160,7 +160,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           </main>
         </div>
         <div className="platform-strip">
-          <span>MADE TO GO PLACES</span>
+          <span>BUILT FOR THE SCROLL</span>
           <div>
             <span className="platform-logo youtube">
               <b>▶</b>YouTube
@@ -176,62 +176,64 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               Shorts
             </span>
           </div>
-          <span>YOUR STORY. EVERY SCREEN.</span>
+          <span>ONE TOPIC. SIXTY SECONDS.</span>
         </div>
         <section className="section why-section" id="features">
           <div className="section-heading centered">
-            <span className="eyebrow">LESS FRICTION. MORE FICTION.</span>
+            <span className="eyebrow">LESS EDITING. MORE EXPLAINING.</span>
             <h2>
-              A WHOLE PRODUCTION.
+              A WHOLE EXPLAINER.
               <br />
               <span>WITHOUT THE WHOLE PRODUCTION.</span>
             </h2>
             <p>
-              The story in your head deserves more than a notes app.
+              Dry topics deserve better than a slide deck.
               <br />
-              Meet your creative studio, from the first line to the final scene.
+              Every step lives on one canvas, from the topic to the final MP4.
             </p>
           </div>
           <div className="reason-grid">
             <article className="reason-card">
               <div className="reason-art idea-art">
                 <div className="paper">
-                  <span className="paper-title">A STORY STARTS WITH…</span>
+                  <span className="paper-title">TODAY’S TOPIC…</span>
                   <p>
-                    “What if the last person
+                    “How does JWT
                     <br />
-                    on Earth heard a knock?”
+                    authentication work?”
                   </p>
                   <div className="paper-line" />
                   <div className="paper-line short" />
                   <span className="paper-caret" />
                 </div>
-                <span className="art-sticker">THAT’S A GOOD ONE.</span>
+                <span className="art-sticker">HOOK FIRST.</span>
               </div>
-              <span className="card-eyebrow">THE IDEA</span>
-              <h3>A spark is all it takes.</h3>
+              <span className="card-eyebrow">THE SCRIPT</span>
+              <h3>One topic is all it takes.</h3>
               <p>
-                A thought, a rough script, a midnight what-if. Start where you
-                are and give your story somewhere to go.
+                Pick a length and a tone: funny, ELI5, fast-paced, or
+                storytelling. Get a hook-first script in short scenes, then edit
+                every line.
               </p>
             </article>
             <article className="reason-card">
               <div className="reason-art look-art">
                 <div className="look-mini look-one">
-                  <img src="/images/mountain.jpg" alt="Mountain visual style" />
-                  <span>CINEMATIC</span>
+                  <img src="/images/mountain.jpg" alt="Character preset example" />
+                  <span>PRESETS</span>
                 </div>
                 <div className="look-mini look-two">
-                  <img src="/images/forest.jpg" alt="Forest visual style" />
-                  <span>DREAMLIKE</span>
+                  <img src="/images/forest.jpg" alt="Your own character example" />
+                  <span>YOUR OWN</span>
                 </div>
                 <span className="look-plus">✳</span>
               </div>
-              <span className="card-eyebrow">THE LOOK</span>
-              <h3>Your world. Your rules.</h3>
+              <span className="card-eyebrow">THE TEACHER</span>
+              <h3>Pick who does the talking.</h3>
               <p>
-                Make it cinematic, a little surreal, or full of wonder. Choose a
-                visual direction that feels like your story.
+                Choose an original character, like a wise tech wizard or a
+                sarcastic dad, or upload your own. Pair it with a voice that
+                fits.
               </p>
             </article>
             <article className="reason-card">
@@ -241,14 +243,14 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                     <i />
                     <i />
                     <i />
-                    <span>YOUR NEXT GREAT STORY</span>
+                    <span>THE WATER CYCLE</span>
                   </div>
                   <div className="editor-preview">
                     <img
                       src="/images/ocean.jpg"
-                      alt="Ocean scene in an illustrative editor"
+                      alt="Ocean scene in an illustrative explainer"
                     />
-                    <span>below the surface.</span>
+                    <span>it all starts here.</span>
                   </div>
                   <div className="mini-tracks">
                     <span />
@@ -260,11 +262,12 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                   <div className="playhead" />
                 </div>
               </div>
-              <span className="card-eyebrow">THE FINAL CUT</span>
-              <h3>Keep your fingerprints on it.</h3>
+              <span className="card-eyebrow">THE SCENES</span>
+              <h3>Fix one scene, not the whole video.</h3>
               <p>
-                Shape the script, refine a scene, set the pace. The tools help
-                with the making. The point of view stays yours.
+                Every scene gets its own voice, visual, and talking clip. If
+                one looks off, regenerate just that one. Captions come baked
+                in.
               </p>
             </article>
           </div>
@@ -272,18 +275,18 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
         <section className="section format-section" id="formats">
           <div className="format-copy">
             <span className="eyebrow">
-              SMALL SCREEN. BIG SCREEN. YOUR CALL.
+              SHORT-FORM NOW. LONG-FORM NEXT.
             </span>
             <h2>
-              SOME STORIES
+              SOME TOPICS
               <br />
               NEED A MINUTE.
               <br />
               <span>SOME NEED MORE.</span>
             </h2>
             <p>
-              A quick plot twist for the feed. A whole new world for your
-              channel. Give your story the space it needs.
+              Start with 30 to 60-second vertical explainers for the feed.
+              Longer YouTube explainers are on the way.
             </p>
             <div
               className="format-tabs"
@@ -308,7 +311,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                 onClick={() => setFormat("long")}
               >
                 <Icon name="screen" size={18} />
-                Long-form
+                Long-form · Soon
               </button>
             </div>
             <div
@@ -319,23 +322,23 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <h3>
                 {format === "short"
                   ? "Made for the next scroll."
-                  : "A little more room to get lost."}
+                  : "Coming next: room to go deeper."}
               </h3>
               <p>
                 {format === "short"
-                  ? "Portrait stories for Reels, TikTok, and YouTube Shorts. A strong opening. A story that stays with you."
-                  : "Landscape stories for YouTube, explainers, and longer narratives. Let the characters, details, and world unfold."}
+                  ? "Vertical explainers for Reels, TikTok, and YouTube Shorts. A hook in the first second, four to six quick scenes, and word-by-word captions."
+                  : "Two- to five-minute landscape explainers for YouTube, with chapters and diagrams. Not available yet."}
               </p>
               <span className="format-meta">
                 {format === "short"
-                  ? "9:16 PORTRAIT · REELS / TIKTOK / SHORTS"
-                  : "16:9 LANDSCAPE · YOUTUBE / STORYTELLING"}
+                  ? "9:16 PORTRAIT · 30–60 SECONDS"
+                  : "16:9 LANDSCAPE · COMING SOON"}
               </span>
             </div>
           </div>
           <div className={`format-art ${format === "long" ? "wide" : ""}`}>
             <span className="format-doodle">
-              THE SAME IDEA.
+              THE SAME TOPIC.
               <br />A DIFFERENT FRAME.
             </span>
             <div className="format-device">
@@ -347,31 +350,31 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                 }
                 alt={
                   format === "short"
-                    ? "Mountain story in a portrait frame"
-                    : "Ocean story in a landscape frame"
+                    ? "Mountain explainer in a portrait frame"
+                    : "Ocean explainer in a landscape frame"
                 }
               />
               <span className="format-device-label">
-                A VIDLASH STORY CONCEPT
+                A VIDLASH EXPLAINER CONCEPT
               </span>
               <div className="format-caption">
                 {format === "short" ? (
                   <>
-                    TAKE THE
+                    HOW MOUNTAINS
                     <br />
-                    <em>long way.</em>
+                    <em>actually form.</em>
                   </>
                 ) : (
                   <>
-                    THERE’S A WORLD
+                    THE WATER CYCLE,
                     <br />
-                    <em>below the surface.</em>
+                    <em>in depth.</em>
                   </>
                 )}
               </div>
               <div className="format-progress">
                 <span />
-                <b>{format === "short" ? "00:12 / 00:32" : "02:14 / 08:30"}</b>
+                <b>{format === "short" ? "00:12 / 01:00" : "02:14 / 04:30"}</b>
               </div>
             </div>
             <span className="format-measure">
@@ -382,26 +385,26 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
         <PricingSection studioUrl={studioUrl} />
         <section className="closing-section" id="get-started">
           <span className="closing-asterisk">✳</span>
-          <span className="eyebrow">THAT IDEA YOU’VE BEEN SITTING ON?</span>
+          <span className="eyebrow">THAT TOPIC YOU KEEP EXPLAINING?</span>
           <h2>
             GIVE IT
-            <br />A <span>STORY.</span>
+            <br />A <span>VOICE.</span>
           </h2>
           <p>
             The VidLash studio is on its way.
             <br />
-            Your next story starts here.
+            Your first explainer starts here.
           </p>
           <Link
             className="button button-cream"
             href={studioUrl.startsWith("#") ? "#stories" : studioUrl}
           >
             {studioUrl.startsWith("#")
-              ? "Explore story concepts"
-              : "Create your story"}
+              ? "See topic ideas"
+              : "Explain a topic"}
             <Icon name="spark" size={18} />
           </Link>
-          <span className="closing-note">A LITTLE IDEA GOES A LONG WAY.</span>
+          <span className="closing-note">SIXTY SECONDS IS PLENTY.</span>
         </section>
         <footer className="site-footer">
           <div className="footer-top">
@@ -409,19 +412,19 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <Link href="/" aria-label="VidLash home">
                 <Logo />
               </Link>
-              <p>Big stories. Small beginnings.</p>
+              <p>Big topics. Short videos.</p>
             </div>
             <div className="footer-links">
               <div>
                 <h3>THE STUDIO</h3>
-                <Link href={studioUrl}>Start a story</Link>
+                <Link href={studioUrl}>Explain a topic</Link>
                 <a href="#features">Features</a>
                 <a href="#formats">Video formats</a>
                 <a href="#pricing">Pricing</a>
               </div>
               <div>
                 <h3>GET INSPIRED</h3>
-                <a href="#stories">Story concepts</a>
+                <a href="#stories">Topic ideas</a>
               </div>
             </div>
           </div>
@@ -430,7 +433,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} VidLash.</span>
-            <span>MADE FOR THE STORIES ONLY YOU CAN TELL.</span>
+            <span>MADE FOR THE TOPICS WORTH EXPLAINING.</span>
             <a href="#main">Back to the beginning</a>
           </div>
         </footer>

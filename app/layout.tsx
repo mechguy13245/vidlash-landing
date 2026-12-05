@@ -11,18 +11,18 @@ export const metadata: Metadata = {
           ? `https://${process.env.VERCEL_URL}`
           : "http://localhost:3002"),
   ),
-  title: "VidLash — Your ideas. Now in motion.",
+  title: "VidLash — Any topic. Now explained.",
   description:
-    "Turn your ideas into short-form and long-form AI story videos. Create your story, choose a visual style, and make every scene your own with VidLash.",
+    "Turn any topic into a 30–60 second vertical explainer video taught by a character, with an AI script, voice, lip-synced scenes, and word-by-word captions.",
   openGraph: {
-    title: "VidLash — Stories worth watching.",
+    title: "VidLash — Any topic. Now explained.",
     description:
-      "A little idea. A whole new world. Meet your AI story video studio.",
+      "Type a topic, pick a character, and get a short explainer video with captions.",
     images: [{ url: "/images/hero-studio.webp", width: 1672, height: 941 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VidLash — Your ideas. Now in motion.",
+    title: "VidLash — Any topic. Now explained.",
     images: ["/images/hero-studio.webp"],
   },
 };

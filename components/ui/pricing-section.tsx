@@ -19,51 +19,51 @@ const plans = [
   {
     name: "Starter",
     description:
-      "For independent creators bringing their first stories to life.",
+      "For creators and educators making their first explainers.",
     monthly: 99,
     features: [
-      { text: "Short-form story workflows", icon: Clapperboard },
-      { text: "Script and scene editing", icon: Film },
-      { text: "Custom caption styles", icon: Palette },
+      { text: "30–60 second vertical explainers", icon: Clapperboard },
+      { text: "AI script you can edit", icon: Film },
+      { text: "Word-by-word caption styles", icon: Palette },
     ],
-    includesTitle: "Your storytelling essentials:",
+    includesTitle: "Your explainer essentials:",
     includes: [
-      "Portrait and landscape formats",
-      "Visual style selection",
-      "Scene-by-scene creative control",
+      "Original character presets",
+      "Bring your own character",
+      "Hybrid lip-sync and single-scene regeneration",
     ],
   },
   {
     name: "Business",
-    description: "For growing teams creating stories across their channels.",
+    description: "For teams publishing explainers across their channels.",
     monthly: 499,
     popular: true,
     features: [
-      { text: "Short- and long-form workflows", icon: Film },
-      { text: "A consistent visual direction", icon: Palette },
-      { text: "Multi-story production planning", icon: Layers },
+      { text: "A bigger monthly credit allowance", icon: Layers },
+      { text: "Full lip-sync scenes · coming soon", icon: Film },
+      { text: "Long-form YouTube mode · coming soon", icon: Clapperboard },
     ],
     includesTitle: "Everything in Starter, plus:",
     includes: [
-      "Brand-focused story workflows",
-      "Repeatable content formats",
-      "More room for your production team",
+      "More explainers every month",
+      "More room to regenerate scenes",
+      "Early access to new formats",
     ],
   },
   {
     name: "Enterprise",
-    description: "For larger teams with a bigger storytelling operation.",
+    description: "For larger teams running an explainer channel at scale.",
     monthly: 999,
     features: [
-      { text: "Production at team scale", icon: Users },
-      { text: "Flexible creative workflows", icon: Settings2 },
-      { text: "Multiple content initiatives", icon: Layers },
+      { text: "Our largest credit allowance", icon: Layers },
+      { text: "Two-character conversations · coming soon", icon: Users },
+      { text: "Custom brand kits · coming soon", icon: Settings2 },
     ],
     includesTitle: "Everything in Business, plus:",
     includes: [
-      "Organization-wide story planning",
-      "Tailored production workflows",
-      "A plan for your larger content slate",
+      "The most explainers every month",
+      "Custom voice cloning · coming soon",
+      "Branded intros and outros · coming soon",
     ],
   },
 ];
@@ -95,15 +95,15 @@ export default function PricingSection({
       aria-labelledby="pricing-title"
     >
       <div className="section-heading centered">
-        <span className="eyebrow">A PLAN FOR YOUR NEXT CHAPTER</span>
+        <span className="eyebrow">PICK YOUR PACE</span>
         <TimelineContent as="h2" customVariants={reveal}>
           BIG IDEAS.
           <br />
           <span id="pricing-title">ROOM TO GROW.</span>
         </TimelineContent>
         <TimelineContent as="p" animationNum={1} customVariants={reveal}>
-          Choose a plan for the stories you want to tell.
-          <br /> From your first video to your next big production.
+          Choose a plan for the topics you want to explain.
+          <br /> From your first explainer to a full publishing schedule.
         </TimelineContent>
       </div>
       <div className="pricing-switch" role="group" aria-label="Billing period">

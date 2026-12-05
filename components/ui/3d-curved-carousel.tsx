@@ -632,7 +632,7 @@ export default function CurvedLensCarousel({
       tabIndex={0}
       role="region"
       aria-roledescription="carousel"
-      aria-label={typeof label === "string" ? label : "Story concept carousel"}
+      aria-label={typeof label === "string" ? label : "Explainer concept carousel"}
     >
       <style>{CSS}</style>
       <div className="clc-glow" aria-hidden="true" />
@@ -658,7 +658,7 @@ export default function CurvedLensCarousel({
               type="button"
               onClick={() => onSelect(index)}
             >
-              View story concept
+              View explainer concept
             </button>
           ) : null}
           <div className="clc-ctl">
