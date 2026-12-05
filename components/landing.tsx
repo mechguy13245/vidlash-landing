@@ -44,15 +44,6 @@ const characters = [
   { name: "Tech Wizard", line: "Ancient wisdom. Modern stack." },
 ];
 
-const perks = [
-  { big: "1s", title: "Hook first", text: "The opening line is written to stop the thumb." },
-  { big: "Aa", title: "Captions that pop", text: "Word by word. Bold. Native to the feed." },
-  { big: "Hi!", title: "Lips in sync", text: "Your character talks to camera on the hook and the outro." },
-  { big: "↻", title: "Redo one scene", text: "Hate scene three? Remake it. Keep the rest." },
-  { big: "4", title: "Tones", text: "Funny. ELI5. Fast tech. Story." },
-  { big: "9:16", title: "Ready to post", text: "30 or 60 seconds for TikTok, Reels and Shorts." },
-];
-
 const faqs = [
   { q: "Do I need to film anything?", a: "No. No camera, no mic, no editing. You type a topic and pick a character." },
   {
@@ -241,69 +232,6 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           </li>
         </ul>
         <p className="vl-footnote">Videos shown are example Shorts from our channels.</p>
-      </section>
-
-      <section className="vl-section" id="why" aria-labelledby="why-title">
-        <div className="vl-head">
-          <span className="eyebrow">WHY IT WORKS</span>
-          <h2 id="why-title">
-            BUILT TO
-            <br />
-            <span>STOP THE SCROLL.</span>
-          </h2>
-        </div>
-        <div className="vl-perks">
-          {perks.map((p) => (
-            <div key={p.title} className="vl-perk">
-              <span className="vl-perk-big">{p.big}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="vl-section vl-compare-section" aria-labelledby="compare-title">
-        <div className="vl-head">
-          <span className="eyebrow">THE OLD WAY</span>
-          <h2 id="compare-title">
-            FILMING IT YOURSELF
-            <br />
-            <span>TAKES ALL DAY.</span>
-          </h2>
-        </div>
-        <div className="vl-compare">
-          <div className="vl-compare-old">
-            <h3>Doing it yourself</h3>
-            <ul>
-              {["Write a script", "Set up camera and light", "Record take after take", "Cut, edit, caption", "Hate your own voice"].map(
-                (t) => (
-                  <li key={t}>
-                    <span aria-hidden="true">✕</span>
-                    {t}
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-          <div className="vl-compare-new">
-            <h3>
-              VIDLASH<span>✳</span>
-            </h3>
-            <ul>
-              {["Type a topic", "Pick a character", "Post it"].map((t) => (
-                <li key={t}>
-                  <span aria-hidden="true">✓</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <Link className="button button-cream" href={signupUrl}>
-              Make my first video
-              <Icon name="spark" size={18} />
-            </Link>
-          </div>
-        </div>
       </section>
 
       <PricingSection studioUrl={signupUrl} />
