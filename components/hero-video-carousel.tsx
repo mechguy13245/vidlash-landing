@@ -11,17 +11,15 @@ export type HeroVideo = { id: ShowcaseId; title: string; kicker: string };
 const SEGMENT = 14;
 
 /**
- * Coverflow of example Shorts. The centre card plays with sound and advances
- * when its segment ends; the others show a still frame. Browsers refuse audible
- * autoplay before the visitor interacts with the page, so it then plays muted
- * and turns the sound on at the first click or key press, unless the visitor
- * muted it. It pauses while scrolled out of view.
+ * Coverflow of example Shorts. The centre card autoplays muted and advances
+ * when its segment ends; the others show a still frame. The sound button on
+ * the card unmutes it, and the choice carries over to the next Short. It
+ * pauses while scrolled out of view.
  */
 export default function HeroVideoCarousel({ items }: { items: HeroVideo[] }) {
   const count = items.length;
   const [active, setActive] = useState(0);
-  const [muted, setMuted] = useState(false);
-  const [blocked, setBlocked] = useState(false);
+  const [muted, setMuted] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -36,8 +34,10 @@ export default function HeroVideoCarousel({ items }: { items: HeroVideo[] }) {
   const start = (v: HTMLVideoElement) => {
     v.muted = mutedRef.current;
     v.play().catch(() => {
+      // Audible playback refused (no interaction yet): fall back to muted.
       v.muted = true;
-      setBlocked(true);
+      mutedRef.current = true;
+      setMuted(true);
       v.play().catch(() => {
         /* Still refused (e.g. low-power mode): the poster stays visible. */
       });
@@ -67,27 +67,8 @@ export default function HeroVideoCarousel({ items }: { items: HeroVideo[] }) {
     return () => io.disconnect();
   }, []);
 
-  // After a blocked start, the first interaction anywhere turns the sound on.
-  useEffect(() => {
-    if (!blocked) return;
-    const unlock = (event: Event) => {
-      if ((event.target as Element | null)?.closest?.("[data-sound-toggle]")) return;
-      setBlocked(false);
-      const v = videoRef.current;
-      if (v && !mutedRef.current) v.muted = false;
-    };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [blocked]);
-
-  const silent = muted || blocked;
   const toggleSound = () => {
-    const next = !silent;
-    setBlocked(false);
+    const next = !muted;
     setMuted(next);
     mutedRef.current = next;
     const v = videoRef.current;
@@ -137,15 +118,13 @@ export default function HeroVideoCarousel({ items }: { items: HeroVideo[] }) {
                   />
                   <button
                     type="button"
-                    data-sound-toggle
                     className="hv-sound"
                     onClick={toggleSound}
-                    aria-label={silent ? "Unmute" : "Mute"}
-                    aria-pressed={silent}
+                    aria-label={muted ? "Unmute" : "Mute"}
+                    aria-pressed={muted}
                   >
-                    {silent ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                    {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
                   </button>
-                  {blocked && !muted && <span className="hv-hint">Tap anywhere for sound</span>}
                   <span className="hv-bar">
                     <span ref={barRef} />
                   </span>

@@ -3764,19 +3764,6 @@ h1 span {
 .hv-sound:hover {
   background: #000000bf;
 }
-.hv-hint {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  color: #fff;
-  background: #0000008c;
-  pointer-events: none;
-}
 .hv-bar {
   position: absolute;
   inset: auto 12px 12px;
