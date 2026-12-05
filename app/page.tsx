@@ -1,6 +1,6 @@
 import Landing from "@/components/landing";
+import { LOGIN_URL, SIGNUP_URL } from "@/lib/app-url";
+
 export default function Home() {
-  return (
-    <Landing studioUrl={process.env.NEXT_PUBLIC_STUDIO_URL || "#get-started"} />
-  );
+  return <Landing signupUrl={SIGNUP_URL} loginUrl={LOGIN_URL} />;
 }
