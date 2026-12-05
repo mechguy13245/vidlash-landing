@@ -44,17 +44,6 @@ const characters = [
   { name: "Tech Wizard", line: "Ancient wisdom. Modern stack." },
 ];
 
-const faqs = [
-  { q: "Do I need to film anything?", a: "No. No camera, no mic, no editing. You type a topic and pick a character." },
-  {
-    q: "Can I use my own face?",
-    a: "Yes. Upload a photo of yourself, or of someone who has given you permission. We ask you to confirm that before anything is generated.",
-  },
-  { q: "How long are the videos?", a: "30 or 60 seconds, vertical 9:16. Long-form for YouTube is on the way." },
-  { q: "Can I change one part without starting over?", a: "Yes. Edit a line and regenerate just that scene. Everything else stays." },
-  { q: "Which languages?", a: "English for now." },
-];
-
 export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; loginUrl: string }) {
   const [menu, setMenu] = useState(false);
   return (
@@ -72,7 +61,6 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
               ["#examples", "Examples"],
               ["#how", "How it works"],
               ["#pricing", "Pricing"],
-              ["#faq", "FAQ"],
             ].map(([href, text]) => (
               <a key={href} href={href} onClick={() => setMenu(false)}>
                 {text}
@@ -143,6 +131,26 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="platform-strip">
+        <span>MADE FOR THE FEED</span>
+        <div>
+          <span className="platform-logo youtube">
+            <b>▶</b>YouTube
+          </span>
+          <span className="platform-logo instagram">
+            <span>◎</span>Instagram
+          </span>
+          <span className="platform-logo tiktok">
+            <b>♪</b>TikTok
+          </span>
+          <span className="platform-logo shorts">
+            <Icon name="phone" size={21} />
+            Shorts
+          </span>
+        </div>
+        <span>HOOKED IN ONE SECOND. DONE IN SIXTY.</span>
       </div>
 
       <section className="vl-section" id="how" aria-labelledby="how-title">
@@ -236,28 +244,6 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
 
       <PricingSection studioUrl={signupUrl} />
 
-      <section className="vl-section" id="faq" aria-labelledby="faq-title">
-        <div className="vl-head">
-          <span className="eyebrow">FAQ</span>
-          <h2 id="faq-title">
-            QUICK
-            <br />
-            <span>ANSWERS.</span>
-          </h2>
-        </div>
-        <div className="vl-faq">
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>
-                {f.q}
-                <Icon name="plus" size={18} />
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
       <section className="closing-section" id="get-started">
         <span className="closing-asterisk">✳</span>
         <span className="eyebrow">THAT THING YOU KEEP EXPLAINING?</span>
@@ -280,7 +266,6 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             <a href="#examples">Examples</a>
             <a href="#how">How it works</a>
             <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
             <Link href={loginUrl}>Sign in</Link>
           </nav>
         </div>

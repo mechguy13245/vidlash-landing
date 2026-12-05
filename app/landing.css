@@ -354,45 +354,6 @@
   color: #ffffff66;
 }
 
-/* FAQ */
-.vl-faq {
-  max-width: 780px;
-  margin: 0 auto;
-  display: grid;
-  gap: 10px;
-}
-.vl-faq details {
-  border-radius: 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-}
-.vl-faq summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 22px 26px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-.vl-faq summary::-webkit-details-marker {
-  display: none;
-}
-.vl-faq summary svg {
-  color: var(--red);
-  transition: transform 0.25s;
-}
-.vl-faq details[open] summary svg {
-  transform: rotate(45deg);
-}
-.vl-faq details p {
-  padding: 0 26px 22px;
-  color: var(--muted);
-}
-
 /* Footer */
 .vl-footer .vl-footer-row {
   display: flex;
@@ -473,5 +434,95 @@
 @media (max-width: 640px) {
   .vl-dark + .pricing-section {
     padding-top: 72px;
+  }
+}
+
+/* "Made for the feed" ribbon, above the three steps. */
+.platform-strip {
+  max-width: 1160px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 36px 20px 34px;
+  border-bottom: 1px solid var(--line);
+}
+.platform-strip > span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #8f8279;
+}
+.platform-strip > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.platform-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  color: #625c54;
+}
+.platform-logo b {
+  font-weight: 600;
+}
+.platform-strip + .vl-section {
+  padding-top: 90px;
+}
+@media (max-width: 1150px) {
+  .platform-strip {
+    justify-content: center;
+    gap: 35px;
+  }
+  .platform-strip > span:last-child {
+    display: none;
+  }
+  .platform-strip > div {
+    gap: 35px;
+  }
+}
+@media (max-width: 700px) {
+  .platform-strip {
+    flex-direction: column;
+    gap: 17px;
+    padding: 26px 18px;
+  }
+  .platform-strip > span {
+    font-size: 8px;
+  }
+  .platform-strip > div {
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 100%;
+  }
+  .platform-logo {
+    font-size: 17px;
+  }
+  .platform-strip + .vl-section {
+    padding-top: 64px;
+  }
+}
+@media (max-width: 460px) {
+  .platform-strip > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .platform-logo {
+    font-size: 14px;
+  }
+  .platform-logo.instagram > span {
+    font-size: 21px;
+  }
+  .platform-logo.tiktok > b {
+    font-size: 23px;
+  }
+  .platform-logo.shorts > svg {
+    width: 18px;
   }
 }
