@@ -5,50 +5,60 @@ import { useState } from "react";
 import { Icon, Logo } from "./icons";
 import PricingSection from "./ui/pricing-section";
 import CurvedLensCarousel from "./ui/3d-curved-carousel";
-const stories = [
+import { clip, poster, type ShowcaseId } from "@/lib/showcase";
+import AutoplayVideo from "./autoplay-video";
+const stories: {
+  id: ShowcaseId;
+  title: string;
+  genre: string;
+  image: string;
+  line: string;
+  duration: string;
+  color: string;
+}[] = [
   {
-    id: "forest",
-    title: "A gadget cat explains photosynthesis",
-    genre: "BIOLOGY",
-    image: "/images/forest.jpg",
-    line: "Every leaf is a tiny solar panel. You’re welcome.",
-    duration: "00:30",
+    id: "5S0woo3yfyg",
+    title: "Kubernetes vs Docker, explained simply",
+    genre: "TECH",
+    image: poster("5S0woo3yfyg", 800, 1000, 3),
+    line: "Does Kubernetes replace Docker? No. They team up.",
+    duration: "01:07",
     color: "green",
   },
   {
-    id: "space",
-    title: "A tech wizard explains GPS",
-    genre: "PHYSICS",
-    image: "/images/space.jpg",
-    line: "Four satellites, one tiny timing trick.",
-    duration: "00:45",
+    id: "6fNRT8J063A",
+    title: "A cartoon family teaches everyday English",
+    genre: "LANGUAGE",
+    image: poster("6fNRT8J063A", 800, 1000, 3),
+    line: "Short scenes, one phrase at a time.",
+    duration: "00:20",
     color: "blue",
   },
   {
-    id: "city",
-    title: "A sarcastic dad explains the internet",
-    genre: "TECH",
-    image: "/images/city.jpg",
-    line: "No, the cloud is not an actual cloud.",
-    duration: "00:30",
+    id: "MIMeRFku8RA",
+    title: "How to negotiate in English like a pro",
+    genre: "BUSINESS ENGLISH",
+    image: poster("MIMeRFku8RA", 800, 1000, 3),
+    line: "A first-class upgrade, one sentence at a time.",
+    duration: "01:09",
     color: "pink",
   },
   {
-    id: "ocean",
-    title: "A rooftop vigilante explains the water cycle",
-    genre: "EARTH SCIENCE",
-    image: "/images/ocean.jpg",
-    line: "That glass of water? A dinosaur drank it first.",
-    duration: "00:45",
+    id: "nr_T6HCr4oM",
+    title: "Why baby kangaroos never leave the pouch",
+    genre: "NATURE",
+    image: poster("nr_T6HCr4oM", 800, 1000, 44),
+    line: "The pouch is doing more than you think.",
+    duration: "00:49",
     color: "ocean",
   },
   {
-    id: "mountain",
-    title: "A tired geologist explains mountains",
-    genre: "GEOLOGY",
-    image: "/images/mountain.jpg",
-    line: "Two plates collide. Very, very slowly.",
-    duration: "01:00",
+    id: "uSZt-kEO3a0",
+    title: "Learn English every day",
+    genre: "LANGUAGE",
+    image: poster("uSZt-kEO3a0", 800, 1000, 3),
+    line: "Don’t say “the spider is hanging”.",
+    duration: "00:40",
     color: "brown",
   },
 ];
@@ -57,7 +67,7 @@ const storySlides = stories.map((story) => ({
   kicker: story.genre,
   caption: story.line,
   image: story.image,
-  alt: `${story.genre.toLowerCase()} explainer concept: ${story.title}`,
+  alt: `Example Short (${story.genre.toLowerCase()}): ${story.title}`,
 }));
 export default function Landing({ studioUrl }: { studioUrl: string }) {
   const [menu, setMenu] = useState(false);
@@ -143,11 +153,11 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             <section
               className="story-showcase"
               id="stories"
-              aria-label="Explainer concept previews"
+              aria-label="Example Shorts"
             >
               <CurvedLensCarousel
                 slides={storySlides}
-                label="VIDLASH EXPLAINER CONCEPTS"
+                label="EXAMPLE SHORTS"
                 background="transparent"
                 ink="#211a17"
                 height="360px"
@@ -219,11 +229,11 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
             <article className="reason-card">
               <div className="reason-art look-art">
                 <div className="look-mini look-one">
-                  <img src="/images/mountain.jpg" alt="Character preset example" />
+                  <img src={poster("6fNRT8J063A", 360, 480, 3)} alt="A 3D cartoon teacher character" />
                   <span>PICK ONE</span>
                 </div>
                 <div className="look-mini look-two">
-                  <img src="/images/forest.jpg" alt="Your own character example" />
+                  <img src={poster("e6hZ4KmvZt4", 360, 480, 3)} alt="A realistic presenter character" />
                   <span>UPLOAD YOURS</span>
                 </div>
                 <span className="look-plus">✳</span>
@@ -243,14 +253,15 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
                     <i />
                     <i />
                     <i />
-                    <span>THE WATER CYCLE</span>
+                    <span>BABY KANGAROOS</span>
                   </div>
                   <div className="editor-preview">
-                    <img
-                      src="/images/ocean.jpg"
-                      alt="Ocean scene in an illustrative explainer"
+                    <AutoplayVideo
+                      src={clip("nr_T6HCr4oM", 480, 40, 8)}
+                      poster={poster("nr_T6HCr4oM", 480, 300, 44)}
+                      aria-label="Example Short about baby kangaroos"
                     />
-                    <span>a dinosaur drank this.</span>
+                    <span>the pouch is a nursery.</span>
                   </div>
                   <div className="mini-tracks">
                     <span />
@@ -342,29 +353,21 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               <br />A DIFFERENT FRAME.
             </span>
             <div className="format-device">
-              <img
-                src={
-                  format === "short"
-                    ? "/images/mountain.jpg"
-                    : "/images/ocean.jpg"
-                }
-                alt={
-                  format === "short"
-                    ? "Mountain explainer in a portrait frame"
-                    : "Ocean explainer in a landscape frame"
-                }
-              />
+              {format === "short" ? (
+                <AutoplayVideo
+                  key="short"
+                  src={clip("MIMeRFku8RA", 540, 0, 10)}
+                  poster={poster("MIMeRFku8RA", 540, 960, 1)}
+                  aria-label="Example vertical Short: negotiating in English"
+                />
+              ) : (
+                <img src="/images/ocean.jpg" alt="Ocean explainer in a landscape frame" />
+              )}
               <span className="format-device-label">
-                A VIDLASH EXPLAINER CONCEPT
+                {format === "short" ? "EXAMPLE SHORT" : "LONG-FORM CONCEPT"}
               </span>
               <div className="format-caption">
-                {format === "short" ? (
-                  <>
-                    MOUNTAINS ARE
-                    <br />
-                    <em>a slow-motion crash.</em>
-                  </>
-                ) : (
+                {format === "short" ? null : (
                   <>
                     THE WATER CYCLE,
                     <br />
@@ -374,7 +377,7 @@ export default function Landing({ studioUrl }: { studioUrl: string }) {
               </div>
               <div className="format-progress">
                 <span />
-                <b>{format === "short" ? "00:12 / 01:00" : "02:14 / 04:30"}</b>
+                <b>{format === "short" ? "00:12 / 01:09" : "02:14 / 04:30"}</b>
               </div>
             </div>
             <span className="format-measure">
