@@ -19,8 +19,8 @@ Import this GitHub repository into Vercel and use its detected **Next.js** prese
 
 Optional environment variables:
 
-- `NEXT_PUBLIC_APP_URL`: URL of the VidLash app. Optional. Defaults to `http://localhost:3001` in dev and the placeholder `https://app.vidlash.example` in production (`lib/app-url.ts`). Sign-up buttons open `<app>/signup` (with `?topic=` when a topic was typed); “Sign in” opens `<app>/login`.
-- `NEXT_PUBLIC_SITE_URL`: canonical deployed landing-page origin, including `https://`. If absent, social metadata uses Vercel's production or preview hostname automatically.
+- `NEXT_PUBLIC_APP_URL`: URL of the VidLash app. Optional. Defaults to `http://localhost:3001` in dev and `https://app.vidlash.si` in production (`lib/app-url.ts`). Sign-up buttons open `<app>/signup` (with `?topic=` when a topic was typed); “Sign in” opens `<app>/login`.
+- `NEXT_PUBLIC_SITE_URL`: canonical landing-page origin, including `https://`. Optional: production defaults to `https://vidlash.si`, previews use their Vercel hostname.
 
 Do not put secret API keys into `NEXT_PUBLIC_` variables.
 
