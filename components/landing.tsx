@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Icon, Logo } from "./icons";
+import { SiteFooter } from "./site-footer";
 import PricingSection from "./ui/pricing-section";
 import { clip, face, poster } from "@/lib/showcase";
 import HeroVideoCarousel, { type HeroVideo } from "./hero-video-carousel";
@@ -299,26 +300,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
         <span className="closing-note">NO CAMERA REQUIRED. NO DIGNITY LOST.</span>
       </section>
 
-      <footer className="site-footer vl-footer">
-        <div className="vl-footer-row">
-          <Link href="/" aria-label="VidLash home">
-            <Logo />
-          </Link>
-          <nav aria-label="Footer">
-            <a href="#examples">Examples</a>
-            <a href="#how">How it works</a>
-            <a href="#pricing">Pricing</a>
-            <Link href={loginUrl}>Sign in</Link>
-          </nav>
-        </div>
-        <div className="footer-wordmark" aria-hidden="true">
-          VIDLASH<span>✳</span>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} VidLash.</span>
-          <span>MADE FOR PEOPLE WHO EXPLAIN THINGS ON THE INTERNET.</span>
-        </div>
-      </footer>
+      <SiteFooter loginUrl={loginUrl} />
     </>
   );
 }
