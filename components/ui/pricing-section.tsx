@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useRef } from "react";
+import { useReducedMotion, type Variants } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import {
   Check,
@@ -9,61 +9,61 @@ import {
   Film,
   Palette,
   Layers,
-  Users,
-  Settings2,
 } from "lucide-react";
 import { Card, CardHeader, CardContent } from "./card";
 import { TimelineContent } from "./timeline-animation";
-const YEARLY_DISCOUNT = 0.2;
 const plans = [
   {
     name: "Starter",
     description:
       "For creators ready to post explainers every week.",
     monthly: 99,
+    credits: 990,
     features: [
-      { text: "60-second explainers, start to finish", icon: Clapperboard },
-      { text: "Hook-first scripts you can rewrite", icon: Film },
-      { text: "Captions that pop word by word", icon: Palette },
+      { text: "19 new videos with one MP4 each", icon: Clapperboard },
+      { text: "Script, voice and captioned preview", icon: Film },
+      { text: "Clean MP4 export with an active plan", icon: Palette },
     ],
-    includesTitle: "Everything you need to post:",
+    includesTitle: "Included with every plan:",
     includes: [
-      "The full character lineup",
-      "Upload your own character",
-      "Lip-synced hooks and one-click scene redos",
+      "Preview playback at no extra credit cost",
+      "Transcript and caption file exports",
+      "Unused credits carry over",
     ],
   },
   {
     name: "Business",
     description: "For channels and teams that post every day.",
     monthly: 499,
+    credits: 4990,
     popular: true,
     features: [
-      { text: "Way more videos every month", icon: Layers },
-      { text: "More scene redos to chase perfect", icon: Film },
-      { text: "First access to new formats", icon: Clapperboard },
+      { text: "99 new videos with one MP4 each", icon: Layers },
+      { text: "Script, voice and captioned preview", icon: Film },
+      { text: "Clean MP4 export with an active plan", icon: Palette },
     ],
-    includesTitle: "Everything in Starter, plus:",
+    includesTitle: "Included with every plan:",
     includes: [
-      "Full lip-sync on every scene · soon",
-      "Long-form YouTube mode · soon",
-      "Room for a daily posting habit",
+      "Preview playback at no extra credit cost",
+      "Transcript and caption file exports",
+      "Unused credits carry over",
     ],
   },
   {
     name: "Enterprise",
     description: "For brands and edtech teams explaining at scale.",
     monthly: 999,
+    credits: 9990,
     features: [
-      { text: "Our biggest monthly allowance", icon: Layers },
-      { text: "Two-character debates · soon", icon: Users },
-      { text: "Your own brand kit · soon", icon: Settings2 },
+      { text: "199 new videos with one MP4 each", icon: Layers },
+      { text: "Script, voice and captioned preview", icon: Film },
+      { text: "Clean MP4 export with an active plan", icon: Palette },
     ],
-    includesTitle: "Everything in Business, plus:",
+    includesTitle: "Included with every plan:",
     includes: [
-      "The most videos of any plan",
-      "Your own cloned voice · soon",
-      "Branded intros and outros · soon",
+      "Preview playback at no extra credit cost",
+      "Transcript and caption file exports",
+      "Unused credits carry over",
     ],
   },
 ];
@@ -72,9 +72,7 @@ export default function PricingSection({
 }: {
   studioUrl?: string;
 }) {
-  const [yearly, setYearly] = useState(false);
   const pricingRef = useRef<HTMLElement>(null);
-  const switchId = useId();
   const reduced = useReducedMotion();
   const reveal: Variants = {
     hidden: { opacity: 0, y: reduced ? 0 : 15 },
@@ -102,44 +100,12 @@ export default function PricingSection({
           <span id="pricing-title">EXPLAIN EVERYTHING.</span>
         </TimelineContent>
         <TimelineContent as="p" animationNum={1} customVariants={reveal}>
-          Every plan makes complete, ready-to-post videos.
-          <br /> Bigger plans just make more of them.
+          Monthly credits for complete, ready-to-post videos.
+          <br /> The same tools on every plan, with more credits as you grow.
         </TimelineContent>
-      </div>
-      <div className="pricing-switch" role="group" aria-label="Billing period">
-        {[false, true].map((value) => (
-          <button
-            key={String(value)}
-            type="button"
-            aria-pressed={yearly === value}
-            onClick={() => setYearly(value)}
-          >
-            {yearly === value && (
-              <motion.span
-                className="pricing-switch-active"
-                layoutId={switchId}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 450, damping: 35 }
-                }
-              />
-            )}
-            <span>
-              {value ? "Yearly" : "Monthly"}
-              {value && <small>Save 20%</small>}
-            </span>
-          </button>
-        ))}
       </div>
       <div className="pricing-grid">
         {plans.map((plan, index) => {
-          // Work in cents to keep the advertised 20% annual discount exact.
-          const annualCents = Math.round(
-            plan.monthly * 100 * 12 * (1 - YEARLY_DISCOUNT),
-          );
-          const annual = annualCents / 100;
-          const savings = plan.monthly * 12 - annual;
           return (
             <TimelineContent
               key={plan.name}
@@ -157,33 +123,22 @@ export default function PricingSection({
                   <p className="pricing-description">{plan.description}</p>
                   <div
                     className="pricing-price"
-                    aria-label={`${plan.name}: ${yearly ? annual.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : plan.monthly} US dollars per ${yearly ? "year" : "month"}`}
+                    aria-label={`${plan.name}: ${plan.monthly} US dollars per month`}
                   >
                     <NumberFlow
-                      value={yearly ? annual : plan.monthly}
+                      value={plan.monthly}
                       locales="en-US"
                       format={{
                         style: "currency",
                         currency: "USD",
-                        minimumFractionDigits: yearly ? 2 : 0,
-                        maximumFractionDigits: yearly ? 2 : 0,
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0,
                       }}
                     />
-                    <span>/{yearly ? "year" : "month"}</span>
+                    <span>/month</span>
                   </div>
                   <p className="pricing-billing-note">
-                    {yearly ? (
-                      <>
-                        Billed annually · save{" "}
-                        {savings.toLocaleString("en-US", {
-                          style: "currency",
-                          currency: "USD",
-                        })}
-                        /year
-                      </>
-                    ) : (
-                      "Billed monthly · USD"
-                    )}
+                    {plan.credits.toLocaleString("en-US")} credits per month · USD
                   </p>
                 </CardHeader>
                 <CardContent>
@@ -191,7 +146,7 @@ export default function PricingSection({
                     className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
                     href={studioUrl}
                   >
-                    Choose {plan.name}
+                    Explore the studio
                   </Link>
                   <ul className="pricing-features">
                     {plan.features.map(({ text, icon: FeatureIcon }) => (
@@ -221,8 +176,15 @@ export default function PricingSection({
         })}
       </div>
       <p className="pricing-preview-note">
-        Planned subscriptions for the upcoming VidLash studio. Checkout is not
-        open yet.
+        Each credit is $0.10. Starting an idea or a new version uses 30 credits;
+        each MP4 export uses 20. A transcript or caption file uses 1 credit.
+        Video counts assume one start and one MP4 per video, with no additional
+        versions or files. Clean exports require an active paid month.
+      </p>
+      <p className="pricing-preview-note">
+        New accounts receive 30 welcome credits for one watermarked preview.
+        These are planned monthly subscriptions. Checkout and automatic renewal
+        are not available yet.
       </p>
     </section>
   );

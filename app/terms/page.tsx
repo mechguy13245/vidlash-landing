@@ -39,17 +39,18 @@ export default function Terms() {
       <h2>3. Plans, billing and renewal</h2>
       <ul>
         <li>
-          <strong>Prices.</strong> Plans are priced in US dollars, monthly or yearly, as shown on our{" "}
+          <strong>Prices.</strong> Planned subscriptions are priced in US dollars per month, as shown on our{" "}
           <Link href="/#pricing">pricing section</Link>. Taxes are added where the law requires.
         </li>
         <li>
-          <strong>Billing.</strong> Plans are billed in advance and renew automatically at the end of each period
-          until you cancel. Payments are processed by the third-party payment provider shown at checkout, and we do
-          not store your full payment details.
+          <strong>Billing.</strong> Checkout, payment collection and automatic renewal are not available yet.
+          Viewing a plan or opening the studio does not create a paid subscription or charge you.
         </li>
         <li>
-          <strong>Allowances.</strong> Each plan includes a monthly allowance of videos. Unused allowance does not
-          carry over to the next period.
+          <strong>Allowances.</strong> Starter includes 990 credits per month, Business 4,990 and Enterprise 9,990.
+          Unused credits carry over. Starting an idea or a new version costs 30 credits, each MP4 export costs 20,
+          and each transcript or caption file costs 1. Clean exports require both an active paid month and enough
+          credits. New accounts receive 30 welcome credits for one watermarked preview.
         </li>
         <li>
           <strong>Price changes.</strong> We will give you at least 30 days&rsquo; notice by email before a price

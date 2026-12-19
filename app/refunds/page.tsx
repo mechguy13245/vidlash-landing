@@ -16,7 +16,8 @@ export default function Refunds() {
       intro={
         <p>
           This policy is part of our <Link href="/terms">Terms of Service</Link>. It does not affect any rights you
-          have under the consumer laws where you live.
+          have under the consumer laws where you live. Checkout, payment collection and automatic renewal are not
+          available yet; the payment provisions below apply when paid subscriptions become available.
         </p>
       }
     >
@@ -30,17 +31,13 @@ export default function Refunds() {
       <h2>2. 7-day refund on your first payment</h2>
       <p>
         If {BRAND} is not for you, ask within 7 days of your first payment for a plan and we will refund it in full,
-        as long as you have made no more than 3 videos. This applies once per customer, to monthly and yearly plans.
+        as long as you have made no more than 3 videos. This applies once per customer, to monthly plans.
       </p>
 
       <h2>3. Renewals</h2>
       <ul>
         <li>Monthly renewals are not refundable. Cancel before the renewal date to avoid the next charge.</li>
-        <li>
-          Yearly renewals can be refunded in full if you ask within 7 days of the renewal and have not made a video
-          since it.
-        </li>
-        <li>We do not refund part-used periods or unused video allowance.</li>
+        <li>We do not refund part-used periods or unused credits. Unused credits carry over; exporting requires an active paid month.</li>
       </ul>
 
       <h2>4. When we always refund</h2>
