@@ -1138,6 +1138,13 @@ h1 span {
   width: 100%;
   overflow: hidden;
 }
+.hv-origin {
+  margin: 0 auto 4px;
+  text-align: center;
+  color: #211a17;
+  font-size: 14px;
+  font-weight: 650;
+}
 .hv-stage {
   position: relative;
   height: calc(var(--hv-h) + 20px);
@@ -1181,7 +1188,7 @@ h1 span {
 }
 .hv-sound {
   position: absolute;
-  top: 12px;
+  bottom: 21px;
   right: 12px;
   display: grid;
   place-items: center;
@@ -1194,6 +1201,7 @@ h1 span {
   backdrop-filter: blur(6px);
   cursor: pointer;
 }
+.hv-play { left: 12px; right: auto; }
 .hv-sound:hover {
   background: #000000bf;
 }
@@ -1280,4 +1288,8 @@ h1 span {
     --hv-h: 348px;
     --hv-gap: 150px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-card { transition: none; }
 }

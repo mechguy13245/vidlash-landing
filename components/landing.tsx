@@ -1,25 +1,12 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- Cloudinary already resizes these. */
+/* eslint-disable @next/next/no-img-element -- The video stills are already sized for the page. */
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Icon, Logo } from "./icons";
 import { SiteFooter } from "./site-footer";
 import PricingSection from "./ui/pricing-section";
-import { clip, face, poster } from "@/lib/showcase";
-import HeroVideoCarousel, { type HeroVideo } from "./hero-video-carousel";
-import AutoplayVideo from "./autoplay-video";
-
-// Every example Short, in carousel order. The centre one plays by default.
-const heroVideos: HeroVideo[] = [
-  { id: "5S0woo3yfyg", kicker: "TECH", title: "Kubernetes vs Docker, explained simply" },
-  { id: "ZsBBxUzUOG0", kicker: "TECH", title: "Docker vs Kubernetes: what’s actually the difference?" },
-  { id: "YbbX9Cf_tx0", kicker: "STORY", title: "One tiny code mistake destroyed $460 million in 45 minutes" },
-  { id: "MIMeRFku8RA", kicker: "BUSINESS ENGLISH", title: "How to negotiate in English like a pro" },
-  { id: "6fNRT8J063A", kicker: "LANGUAGE", title: "A cartoon teacher speaks everyday English" },
-  { id: "uSZt-kEO3a0", kicker: "LANGUAGE", title: "Learn English every day" },
-  { id: "e6hZ4KmvZt4", kicker: "LANGUAGE", title: "Speak English naturally" },
-  { id: "nr_T6HCr4oM", kicker: "NATURE", title: "Why baby kangaroos never leave the pouch" },
-];
+import { SHOWCASE, VIDLASH_SHOWCASE, clip, demoAsset } from "@/lib/showcase";
+import HeroVideoCarousel from "./hero-video-carousel";
 
 const exampleTopics = [
   "How does compound interest work?",
@@ -33,30 +20,9 @@ const exampleTopics = [
 ];
 
 const scriptPreview = [
-  { tag: "HOOK", text: "Your money can have babies." },
-  { tag: "SCENE 2", text: "You earn interest on your interest." },
-  { tag: "OUTRO", text: "Start early. Let time do the work." },
-];
-
-const castFaces = [
-  { id: "6fNRT8J063A", second: 3, label: "Cartoon" },
-  { id: "5S0woo3yfyg", second: 0, label: "Clay" },
-  { id: "uSZt-kEO3a0", second: 3, label: "Presenter" },
-  { id: "MIMeRFku8RA", second: 1, label: "Cinematic" },
-] as const;
-
-const styles = [
-  { id: "6fNRT8J063A", label: "3D CARTOON", from: 0 },
-  { id: "5S0woo3yfyg", label: "CLAYMATION", from: 0 },
-  { id: "uSZt-kEO3a0", label: "PRESENTER", from: 0 },
-  { id: "MIMeRFku8RA", label: "CINEMATIC", from: 0 },
-] as const;
-
-const characters = [
-  { name: "Sarcastic Dad", line: "Explains it like he’s grilling." },
-  { name: "Gadget Cat", line: "Has a gadget for everything." },
-  { name: "Rooftop Vigilante", line: "Explains it from the shadows." },
-  { name: "Tech Wizard", line: "Ancient wisdom. Modern stack." },
+  { tag: "START", text: "Cut a pizza into eight slices." },
+  { tag: "DRAW", text: "Take three slices away." },
+  { tag: "COUNT", text: "Eight minus three is five." },
 ];
 
 export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; loginUrl: string }) {
@@ -115,8 +81,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
               <span>GET WATCHED.</span>
             </h1>
             <p className="hero-description">
-              Type a topic. Pick a character. Get a 60-second Short that’s voiced, captioned and ready to
-              post.
+              Turn a question into a short video with narration, illustrations and captions.
             </p>
             <TopicForm signupUrl={signupUrl} id="hero-topic" />
             <div className="hero-note">
@@ -127,8 +92,8 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
               <span>NO VOICEOVER</span>
             </div>
           </section>
-          <section className="story-showcase" id="examples" aria-label="Example Shorts">
-            <HeroVideoCarousel items={heroVideos} />
+          <section className="story-showcase" id="examples" aria-label="Made with VidLash">
+            <HeroVideoCarousel items={VIDLASH_SHOWCASE} />
           </section>
         </main>
       </div>
@@ -165,7 +130,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             Shorts
           </span>
         </div>
-        <span>HOOKED IN ONE SECOND. DONE IN SIXTY.</span>
+        <span>PORTRAIT VIDEO · NARRATION · CAPTIONS</span>
       </div>
 
       <section className="vl-section" id="how" aria-labelledby="how-title">
@@ -181,7 +146,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           <li className="vl-step">
             <div className="vl-step-art vl-art-type" aria-hidden="true">
               <div className="vl-mini-input">
-                <span>How does compound interest work?</span>
+                <span>How many pizza slices are left?</span>
                 <i className="vl-caret" />
               </div>
               <ul className="vl-script">
@@ -198,39 +163,26 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             <p>One sentence. We write the hook, the scenes and the payoff.</p>
           </li>
           <li className="vl-step">
-            <div className="vl-step-art vl-art-cast" aria-hidden="true">
-              <div className="vl-faces">
-                {castFaces.map((f, i) => (
-                  <span key={f.id} className={i === 1 ? "is-picked" : ""}>
-                    <img src={face(f.id, 160, f.second)} alt="" />
-                    <small>{f.label}</small>
-                  </span>
+            <div className="vl-step-art vl-art-cast">
+              <div className="vl-caption-samples">
+                {VIDLASH_SHOWCASE.slice(0, 3).map((demo) => (
+                  <figure key={demo.id}>
+                    <img src={demoAsset(demo.id, "jpg")} alt="" width={360} height={640} loading="lazy" />
+                    <figcaption>{demo.captionStyle}</figcaption>
+                  </figure>
                 ))}
-              </div>
-              <div className="vl-voice">
-                <span className="vl-voice-play">
-                  <Icon name="play" size={12} />
-                </span>
-                <span className="vl-voice-name">Voice · Upbeat</span>
-                <span className="vl-wave">
-                  {[6, 12, 18, 10, 16, 8, 14, 20, 9, 13, 7, 15].map((h, i) => (
-                    <i key={i} style={{ height: h, animationDelay: `${i * 0.08}s` }} />
-                  ))}
-                </span>
               </div>
             </div>
             <span className="vl-step-num">02</span>
-            <h3>Cast it.</h3>
-            <p>Pick a character and a voice. Or upload your own face.</p>
+            <h3>Style it.</h3>
+            <p>Choose Pop, Marker or Classic captions. Review the video and edit the script when you need to.</p>
           </li>
           <li className="vl-step">
             <div className="vl-step-art vl-art-post">
               <div className="vl-phone">
-                <AutoplayVideo
-                  src={clip("5S0woo3yfyg", 360, 0, 8)}
-                  poster={poster("5S0woo3yfyg", 360, 640, 0)}
-                  aria-label="Example Short: Kubernetes vs Docker"
-                />
+                <a href="#examples" aria-label="Watch a VidLash example">
+                  <img src={demoAsset("pizza", "jpg")} alt="" width={360} height={640} loading="lazy" />
+                </a>
               </div>
               <div className="vl-posted" aria-hidden="true">
                 {["TikTok", "Reels", "Shorts"].map((p) => (
@@ -243,46 +195,24 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             </div>
             <span className="vl-step-num">03</span>
             <h3>Post it.</h3>
-            <p>Voiced, captioned, lip-synced hook. Download and post.</p>
+            <p>Export your video as an MP4 with a paid plan.</p>
           </li>
         </ol>
       </section>
 
-      <section className="vl-section vl-dark" id="characters" aria-labelledby="characters-title">
-        <div className="vl-head">
-          <span className="eyebrow">THE CHARACTER</span>
-          <h2 id="characters-title">
-            PICK A FACE
-            <br />
-            <span>THEY’LL WATCH.</span>
-          </h2>
-          <p>People scroll past slides. They stop for a face.</p>
-        </div>
-        <div className="vl-styles">
-          {styles.map((s) => (
-            <figure key={s.id} className="vl-style">
-              <AutoplayVideo
-                src={clip(s.id, 360, s.from, 8)}
-                poster={poster(s.id, 360, 640, 1)}
-                aria-label={`Example Short in a ${s.label.toLowerCase()} style`}
-              />
-              <figcaption>{s.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <ul className="vl-cast">
-          {characters.map((c) => (
-            <li key={c.name}>
-              <strong>{c.name}</strong>
-              <span>{c.line}</span>
-            </li>
-          ))}
-          <li className="vl-cast-you">
-            <strong>+ You</strong>
-            <span>Upload a photo. With consent.</span>
-          </li>
-        </ul>
-        <p className="vl-footnote">Videos shown are example Shorts from our channels.</p>
+      <section className="vl-section vl-dark vl-references" id="characters" aria-label="Video format references">
+        <details>
+          <summary>Video format references</summary>
+          <ul>
+            {SHOWCASE.map(({ id, topic }) => (
+              <li key={id}>
+                <a href={clip(id, 540, 0, 14)} target="_blank" rel="noopener noreferrer">
+                  {topic} <span className="vl-sr">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
 
       <PricingSection studioUrl={signupUrl} />
@@ -295,7 +225,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           <br />
           MAKE <span>SENSE.</span>
         </h2>
-        <p>Type it once. Let a character teach it.</p>
+        <p>Start with a question. Watch it become a lesson.</p>
         <TopicForm signupUrl={signupUrl} id="closing-topic" dark />
         <span className="closing-note">NO CAMERA REQUIRED. NO DIGNITY LOST.</span>
       </section>

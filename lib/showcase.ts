@@ -18,17 +18,21 @@ export const SHOWCASE = [
 
 export type ShowcaseId = (typeof SHOWCASE)[number]["id"];
 
-/** A still frame from the video, cropped to the given size around the subject. */
-export function poster(id: ShowcaseId, w: number, h: number, second = 3) {
-  return `${BASE}/so_${second},w_${w},h_${h},c_fill,g_auto,q_auto,f_jpg/vidlash/showcase/${id}.jpg`;
-}
-
-/** A trimmed section of the video (with audio), sized for inline playback. */
+/** A short excerpt for the original video format references. */
 export function clip(id: ShowcaseId, w: number, from = 0, seconds = 8) {
   return `${BASE}/so_${from},eo_${from + seconds},w_${w},q_auto,vc_auto/vidlash/showcase/${id}.mp4`;
 }
 
-/** A square crop centred on the face in a frame of the video. */
-export function face(id: ShowcaseId, size: number, second = 0) {
-  return `${BASE}/so_${second},w_${size},h_${size},c_thumb,g_face,z_0.7,q_auto,f_jpg/vidlash/showcase/${id}.jpg`;
+export const VIDLASH_SHOWCASE = [
+  { id: "pizza", title: "How many slices are left?", category: "MATH", captionStyle: "Pop" },
+  { id: "daytime-moon", title: "Why can you see the Moon by day?", category: "SCIENCE", captionStyle: "Marker" },
+  { id: "barcos", title: "¿Por qué flotan los barcos?", category: "SCIENCE · ESPAÑOL", captionStyle: "Classic", language: "es" },
+  { id: "condensation", title: "Why does a cold glass get wet?", category: "SCIENCE", captionStyle: "Pop" },
+  { id: "ai", title: "What is AI?", category: "TECH", captionStyle: "Marker" },
+] as const;
+
+export type VidLashDemo = (typeof VIDLASH_SHOWCASE)[number];
+
+export function demoAsset(id: VidLashDemo["id"], extension: "mp4" | "jpg") {
+  return `/lesson-previews/${id}.${extension}`;
 }

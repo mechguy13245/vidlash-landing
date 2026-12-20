@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   ),
   title: "VidLash — Teach anything. Get watched.",
   description:
-    "Type a topic, pick a character, and get a scroll-stopping 60-second explainer: voiced, lip-synced, and captioned. No camera, no editing.",
+    "Turn a question into a short educational video with narration, illustrations and captions.",
   openGraph: {
     title: "VidLash — Teach anything. Get watched.",
     description:
-      "A sarcastic dad explains Docker. A gadget cat explains photosynthesis. Make yours in VidLash.",
+      "Watch short educational videos made with VidLash, then start your own.",
     images: [{ url: "/images/hero-studio.webp", width: 1672, height: 941 }],
   },
   twitter: {
