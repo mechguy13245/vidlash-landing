@@ -40,12 +40,12 @@ export default function Terms() {
       <h2>3. Plans, billing and renewal</h2>
       <ul>
         <li>
-          <strong>Prices.</strong> Planned subscriptions are priced in US dollars per month, as shown on our{" "}
+          <strong>Prices.</strong> Subscriptions are priced in US dollars per month, as shown on our{" "}
           <Link href="/#pricing">pricing section</Link>. Taxes are added where the law requires.
         </li>
         <li>
-          <strong>Billing.</strong> Checkout, payment collection and automatic renewal are not available yet.
-          Viewing a plan or opening the studio does not create a paid subscription or charge you.
+          <strong>Billing.</strong> Your subscription starts when you complete hosted checkout and renews
+          monthly until cancelled. Viewing a plan or opening the studio does not create a paid subscription or charge you.
         </li>
         <li>
           <strong>Allowances.</strong> Starter includes 990 credits per month, Business 4,990 and Enterprise 9,990.

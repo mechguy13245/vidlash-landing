@@ -33,8 +33,7 @@ export default function Privacy() {
           you generate. Some of this may be stored in your browser on your device rather than on our servers.
         </li>
         <li>
-          <strong>Billing.</strong> Your plan, payment history and billing details. Payments are handled by our
-          payment provider; we do not receive or store full card numbers.
+          <strong>Billing.</strong> Your plan, payment history and billing details. Dodo Payments handles checkout and subscription billing. We do not receive or store full card numbers.
         </li>
         <li>
           <strong>Usage and device.</strong> Pages and features used, videos made, IP address, browser type and

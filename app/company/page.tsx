@@ -18,7 +18,7 @@ export default function Company() {
     ["Registered address", COMPANY.address],
     ["Email", <a key="e" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>],
     ["What we sell", "Subscriptions to an AI explainer-video app"],
-    ["Prices", <Link key="p" href="/#pricing">Planned monthly subscriptions in US dollars; checkout is not available yet</Link>],
+    ["Prices", <Link key="p" href="/#pricing">Monthly subscriptions in US dollars</Link>],
   ];
   return (
     <LegalPage

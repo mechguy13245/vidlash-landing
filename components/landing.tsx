@@ -215,7 +215,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
         </details>
       </section>
 
-      <PricingSection studioUrl={signupUrl} />
+      <PricingSection />
 
       <section className="closing-section" id="get-started">
         <span className="closing-asterisk">✳</span>

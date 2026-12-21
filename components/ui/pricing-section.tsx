@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { APP_URL } from "@/lib/app-url";
 import { useRef } from "react";
 import { useReducedMotion, type Variants } from "motion/react";
 import NumberFlow from "@number-flow/react";
@@ -14,6 +14,7 @@ import { Card, CardHeader, CardContent } from "./card";
 import { TimelineContent } from "./timeline-animation";
 const plans = [
   {
+    key: "starter",
     name: "Starter",
     description:
       "For creators ready to post explainers every week.",
@@ -32,6 +33,7 @@ const plans = [
     ],
   },
   {
+    key: "business",
     name: "Business",
     description: "For channels and teams that post every day.",
     monthly: 499,
@@ -50,6 +52,7 @@ const plans = [
     ],
   },
   {
+    key: "enterprise",
     name: "Enterprise",
     description: "For brands and edtech teams explaining at scale.",
     monthly: 999,
@@ -67,11 +70,7 @@ const plans = [
     ],
   },
 ];
-export default function PricingSection({
-  studioUrl = "#get-started",
-}: {
-  studioUrl?: string;
-}) {
+export default function PricingSection() {
   const pricingRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const reveal: Variants = {
@@ -142,12 +141,12 @@ export default function PricingSection({
                   </p>
                 </CardHeader>
                 <CardContent>
-                  <Link
+                  <a
                     className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
-                    href={studioUrl}
+                    href={`${APP_URL}/billing?plan=${plan.key}`}
                   >
-                    Explore the studio
-                  </Link>
+                    Review {plan.name}
+                  </a>
                   <ul className="pricing-features">
                     {plan.features.map(({ text, icon: FeatureIcon }) => (
                       <li key={text}>
@@ -183,8 +182,7 @@ export default function PricingSection({
       </p>
       <p className="pricing-preview-note">
         New accounts receive 30 welcome credits for one watermarked preview.
-        These are planned monthly subscriptions. Checkout and automatic renewal
-        are not available yet.
+        Review your plan and confirm availability in the app. Paid subscriptions renew monthly and can be cancelled from billing.
       </p>
     </section>
   );

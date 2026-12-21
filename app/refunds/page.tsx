@@ -17,8 +17,7 @@ export default function Refunds() {
       intro={
         <p>
           This policy is part of our <Link href="/terms">Terms of Service</Link>. It does not affect any rights you
-          have under the consumer laws where you live. Checkout, payment collection and automatic renewal are not
-          available yet; the payment provisions below apply when paid subscriptions become available.
+          have under the consumer laws where you live.
         </p>
       }
     >
