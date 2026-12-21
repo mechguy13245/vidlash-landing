@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/legal-page";
 import { BRAND, COMPANY } from "@/lib/legal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.vidlash.si/terms" },
   title: `Terms of Service · ${BRAND}`,
   description: `The terms for using ${BRAND} and its subscription plans.`,
 };

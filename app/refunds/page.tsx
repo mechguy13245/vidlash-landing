@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/legal-page";
 import { BRAND, COMPANY } from "@/lib/legal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.vidlash.si/refunds" },
   title: `Refund & Cancellation Policy · ${BRAND}`,
   description: `How to cancel a ${BRAND} plan and when you can get a refund.`,
 };

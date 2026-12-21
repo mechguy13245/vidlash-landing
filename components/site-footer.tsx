@@ -11,12 +11,26 @@ export function SiteFooter({ loginUrl }: { loginUrl: string }) {
           <Logo />
         </Link>
         <nav aria-label="Footer">
-          <Link href="/#examples">Examples</Link>
-          <Link href="/#how">How it works</Link>
-          <Link href="/#pricing">Pricing</Link>
+          <Link href="/#pricing">Video plans and pricing</Link>
           <Link href={loginUrl}>Sign in</Link>
         </nav>
       </div>
+      <section className="video-resources" aria-labelledby="video-resources-title">
+        <div>
+          <h2 id="video-resources-title">AI explainer video maker</h2>
+          <p>VidLash turns a question into a short educational video with narration, illustrations and captions for YouTube Shorts, Instagram Reels and TikTok.</p>
+        </div>
+        <div>
+          <h3>Watch and learn</h3>
+          <Link href="/#examples">Watch explainer videos</Link>
+          <Link href="/#characters">Explore video formats</Link>
+        </div>
+        <div>
+          <h3>Make a short</h3>
+          <Link href="/#how">From topic to video in three steps</Link>
+          <Link href="/#get-started">Start with a question</Link>
+        </div>
+      </section>
       <div className="footer-wordmark" aria-hidden="true">
         VIDLASH<span>✳</span>
       </div>

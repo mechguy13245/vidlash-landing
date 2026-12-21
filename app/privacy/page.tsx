@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/legal-page";
 import { BRAND, COMPANY } from "@/lib/legal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.vidlash.si/privacy" },
   title: `Privacy Policy · ${BRAND}`,
   description: `How ${BRAND} collects, uses and protects personal data.`,
 };

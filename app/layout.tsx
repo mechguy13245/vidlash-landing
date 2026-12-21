@@ -12,18 +12,18 @@ export const metadata: Metadata = {
           ? `https://${process.env.VERCEL_URL}`
           : "http://localhost:3002"),
   ),
-  title: "VidLash — Teach anything. Get watched.",
+  title: "AI Explainer Video Maker for Educational Shorts | VidLash",
   description:
     "Turn a question into a short educational video with narration, illustrations and captions.",
   openGraph: {
-    title: "VidLash — Teach anything. Get watched.",
+    title: "AI Explainer Video Maker for Educational Shorts | VidLash",
     description:
       "Watch short educational videos made with VidLash, then start your own.",
     images: [{ url: "/images/hero-studio.webp", width: 1672, height: 941 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VidLash — Teach anything. Get watched.",
+    title: "AI Explainer Video Maker for Educational Shorts | VidLash",
     images: ["/images/hero-studio.webp"],
   },
 };
