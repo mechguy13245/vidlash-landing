@@ -144,8 +144,8 @@ export default function PricingSection() {
                   <a
                     className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
                     href={`${APP_URL}/billing/start?plan=${plan.key}`}
-                  >
-                    Checkout {plan.name}
+                   aria-label={`Get started with ${plan.name}`}>
+                    Get started
                   </a>
                   <ul className="pricing-features">
                     {plan.features.map(({ text, icon: FeatureIcon }) => (
