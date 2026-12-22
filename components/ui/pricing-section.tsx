@@ -185,19 +185,6 @@ export default function PricingSection() {
         Continue to Dodo Payments from the app. Paid subscriptions renew monthly and can be cancelled from billing.
       </p>
 
-      <h2>Buy credits</h2>
-      <p>One-time credit packs in USD.</p>
-      <div className="pricing-grid">
-        {[[100, "$9.99"], [500, "$49.99"], [1000, "$99.99"]].map(([credits, price]) => (
-          <article className="pricing-card" key={credits}>
-            <h3>{Number(credits).toLocaleString("en-US")} credits</h3>
-            <p><strong>{price} USD</strong></p>
-            <a className="button pricing-plan-button" href={`${APP_URL}/billing/start?plan=credit-${credits}`}>
-              Buy {Number(credits).toLocaleString("en-US")} credits
-            </a>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }
