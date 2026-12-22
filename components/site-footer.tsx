@@ -27,7 +27,7 @@ export function SiteFooter({ loginUrl }: { loginUrl: string }) {
         </div>
         <div>
           <h3>Make a short</h3>
-          <Link href="/#how">From topic to video in three steps</Link>
+          <Link href="/guides/make-an-educational-short">How to make an educational short</Link>
           <Link href="/#get-started">Start with a question</Link>
         </div>
       </section>

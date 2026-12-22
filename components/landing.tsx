@@ -198,6 +198,7 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
             <p>Export your video as an MP4 with a paid plan.</p>
           </li>
         </ol>
+        <p><a href="/guides/make-an-educational-short">See a worked educational short storyboard</a></p>
       </section>
 
       <section className="vl-section vl-dark vl-references" id="characters" aria-label="Video format references">
