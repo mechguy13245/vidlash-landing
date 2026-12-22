@@ -143,9 +143,9 @@ export default function PricingSection() {
                 <CardContent>
                   <a
                     className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
-                    href={`${APP_URL}/billing?plan=${plan.key}`}
+                    href={`${APP_URL}/billing/start?plan=${plan.key}`}
                   >
-                    Review {plan.name}
+                    Checkout {plan.name}
                   </a>
                   <ul className="pricing-features">
                     {plan.features.map(({ text, icon: FeatureIcon }) => (
@@ -182,8 +182,22 @@ export default function PricingSection() {
       </p>
       <p className="pricing-preview-note">
         New accounts receive 30 welcome credits for one watermarked preview.
-        Review your plan and confirm availability in the app. Paid subscriptions renew monthly and can be cancelled from billing.
+        Continue to Dodo Payments from the app. Paid subscriptions renew monthly and can be cancelled from billing.
       </p>
+
+      <h2>Buy credits</h2>
+      <p>One-time credit packs in USD.</p>
+      <div className="pricing-grid">
+        {[[100, "$9.99"], [500, "$49.99"], [1000, "$99.99"]].map(([credits, price]) => (
+          <article className="pricing-card" key={credits}>
+            <h3>{Number(credits).toLocaleString("en-US")} credits</h3>
+            <p><strong>{price} USD</strong></p>
+            <a className="button pricing-plan-button" href={`${APP_URL}/billing/start?plan=credit-${credits}`}>
+              Buy {Number(credits).toLocaleString("en-US")} credits
+            </a>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
