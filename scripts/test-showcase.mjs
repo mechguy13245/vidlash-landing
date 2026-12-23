@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 const origin = process.argv[2] ?? "";
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const ids = ["pizza", "daytime-moon", "barcos", "condensation", "ai"];
+const ids = ["pizza", "daytime-moon", "barcos", "condensation", "ai", "0", "1", "2", "3"];
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 
 try {
@@ -25,6 +25,7 @@ try {
     await page.goto(origin);
     const carousel = page.getByRole("region", {name: "VidLash video examples"});
     await carousel.getByText("Made with VidLash", {exact:true}).waitFor();
+    assert.equal(await carousel.getByRole("button", { name: /^Show example / }).count(), ids.length);
     await carousel.scrollIntoViewIfNeeded();
     const video = carousel.locator("video");
     const play = async (autoplay = false) => {
