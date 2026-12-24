@@ -40,8 +40,9 @@ export default function Privacy() {
           error logs, to run and secure the Service.
         </li>
         <li>
-          <strong>Cookies.</strong> The app uses essential cookies to keep you signed in. This website does not use
-          advertising or analytics cookies.
+          <strong>Cookies.</strong> The app uses essential cookies to keep you signed in. We use PostHog to count visits and follow progress through checkout. A first-party cookie
+          keeps a random browser ID across the website and studio. We honor Do Not Track and Global Privacy Control.
+          You can <a href="?analytics=off">disable analytics</a> for this browser.
         </li>
       </ul>
 

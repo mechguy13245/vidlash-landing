@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import "@fontsource/archivo-black/latin-400.css";
@@ -36,7 +37,19 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={GeistSans.variable}
     >
-      <body>{children}</body>
+      <body>
+        {process.env.POSTHOG_PROJECT_TOKEN && (
+          <Script
+            id="helion-analytics"
+            src="/helion-analytics.js"
+            strategy="beforeInteractive"
+            data-product="vidlash"
+            data-surface="landing"
+            data-project-token={process.env.POSTHOG_PROJECT_TOKEN}
+          />
+        )}
+        {children}
+      </body>
     </html>
   );
 }

@@ -254,6 +254,7 @@ function TopicForm({ signupUrl, id, dark }: { signupUrl: string; id: string; dar
     }
     const url = new URL(signupUrl, window.location.href);
     if (topic.trim()) url.searchParams.set("topic", topic.trim());
+    window.dispatchEvent(new CustomEvent("helion:analytics", { detail: { event: "app entry clicked" } }));
     window.location.href = url.toString();
   };
 
