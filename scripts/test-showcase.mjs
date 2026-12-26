@@ -56,14 +56,17 @@ try {
     }
     await carousel.getByRole("button", {name: "Next Short"}).click();
     assert.equal(await video.getAttribute("src"), "/lesson-previews/pizza.mp4");
-    const formats = page.getByText("Video format references", {exact:true});
-    await formats.click();
-    assert.equal(await page.locator('a[href^="https://res.cloudinary.com/"]:visible').count(), 8);
+    const header = page.getByRole("banner");
+    assert.equal(await header.getByRole("link").count(), 2);
+    assert.equal(await header.getByRole("link", { name: "Start creating", exact: true }).count(), 1);
+    assert.equal(await header.getByRole("link", { name: "Sign in", exact: true }).count(), 0);
+    assert.equal(await page.getByText("Video format references", { exact: true }).count(), 0);
+    assert.equal(await page.locator('a[href="/#characters"]').count(), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log("PASS landing showcase at " + width + "px, originals, playback, sound, pause and format references");
+    console.log("PASS landing showcase at " + width + "px, originals, playback, sound, pause and the simplified header");
   }
 } finally {
   await browser.close();

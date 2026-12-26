@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Icon, Logo } from "./icons";
 import { SiteFooter } from "./site-footer";
 import PricingSection from "./ui/pricing-section";
-import { SHOWCASE, VIDLASH_SHOWCASE, clip, demoAsset } from "@/lib/showcase";
+import { VIDLASH_SHOWCASE, demoAsset } from "@/lib/showcase";
 import HeroVideoCarousel from "./hero-video-carousel";
 
 const exampleTopics = [
@@ -26,7 +26,6 @@ const scriptPreview = [
 ];
 
 export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; loginUrl: string }) {
-  const [menu, setMenu] = useState(false);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -37,37 +36,9 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           <Link href="/" aria-label="VidLash home">
             <Logo />
           </Link>
-          <nav id="mobile-nav" className={menu ? "site-nav open" : "site-nav"} aria-label="Main navigation">
-            {[
-              ["#examples", "Examples"],
-              ["#how", "How it works"],
-              ["#pricing", "Pricing"],
-            ].map(([href, text]) => (
-              <a key={href} href={href} onClick={() => setMenu(false)}>
-                {text}
-              </a>
-            ))}
-            <Link className="vl-nav-signin" href={loginUrl}>
-              Sign in
-            </Link>
-          </nav>
-          <div className="header-actions">
-            <Link className="vl-signin" href={loginUrl}>
-              Sign in
-            </Link>
-            <Link className="button button-small" href={signupUrl}>
-              Start creating
-            </Link>
-            <button
-              className="menu-button"
-              aria-label={menu ? "Close navigation" : "Open navigation"}
-              aria-expanded={menu}
-              aria-controls="mobile-nav"
-              onClick={() => setMenu(!menu)}
-            >
-              <Icon name={menu ? "close" : "menu"} />
-            </button>
-          </div>
+          <Link className="button button-small" href={signupUrl}>
+            Start creating
+          </Link>
         </header>
 
         <main id="main">
@@ -199,21 +170,6 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           </li>
         </ol>
         <p><a href="/guides/make-an-educational-short">See a worked educational short storyboard</a></p>
-      </section>
-
-      <section className="vl-section vl-dark vl-references" id="characters" aria-label="Video format references">
-        <details>
-          <summary>Video format references</summary>
-          <ul>
-            {SHOWCASE.map(({ id, topic }) => (
-              <li key={id}>
-                <a href={clip(id, 540, 0, 14)} target="_blank" rel="noopener noreferrer">
-                  {topic} <span className="vl-sr">(opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
       </section>
 
       <PricingSection />

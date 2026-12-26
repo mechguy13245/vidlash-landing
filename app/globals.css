@@ -150,16 +150,6 @@ h1 span {
   display: inline-block;
   margin-left: 4px;
 }
-.site-nav {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 500;
-}
-.site-nav a:hover {
-  color: var(--red);
-}
 .header-actions {
   display: flex;
   gap: 12px;
@@ -188,12 +178,6 @@ h1 span {
   padding: 10px 20px;
   min-height: 41px;
   font-size: 13px;
-}
-.menu-button {
-  display: none;
-  background: none;
-  padding: 8px;
-  border-radius: 50%;
 }
 .hero {
   position: relative;
@@ -396,9 +380,6 @@ h1 span {
   .site-header {
     width: calc(100% - 64px);
   }
-  .site-nav {
-    gap: 23px;
-  }
   .hero {
     padding-top: 85px;
   }
@@ -428,10 +409,6 @@ h1 span {
     padding-left: 23px;
     gap: 15px;
     height: 66px;
-  }
-  .site-nav {
-    gap: 17px;
-    font-size: 12px;
   }
   .logo-type {
     font-size: 22px;
@@ -496,38 +473,6 @@ h1 span {
   }
   .logo-type {
     font-size: 22px;
-  }
-  .site-nav {
-    display: none;
-    position: absolute;
-    top: 74px;
-    left: 0;
-    right: 0;
-    padding: 17px 20px;
-    background: #fcf3e8;
-    border: 1px solid #dbbdad;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px #70372815;
-    gap: 0;
-    align-items: stretch;
-    font-size: 14px;
-  }
-  .site-nav.open {
-    display: flex;
-    flex-direction: column;
-  }
-  .site-nav a {
-    padding: 12px 8px;
-    border-bottom: 1px solid #e9d9c9;
-  }
-  .site-nav a:last-child {
-    border: 0;
-  }
-  .menu-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 7px;
   }
   .header-actions {
     gap: 7px;

@@ -18,9 +18,6 @@
 .vl-signin:hover {
   color: var(--red);
 }
-.vl-nav-signin {
-  display: none;
-}
 
 /* Topic box */
 .vl-topic {
@@ -342,28 +339,6 @@
   }
 }
 
-/* Characters (dark band) */
-.vl-dark {
-  max-width: none;
-  background: var(--ink);
-  color: #fff7ef;
-}
-.vl-dark > * {
-  max-width: 1240px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.vl-dark .vl-head p {
-  color: #ffffffa6;
-}
-.vl-dark .eyebrow {
-  color: #ead0c9;
-}
-.vl-references { padding-block: 36px; }
-.vl-references summary { cursor: pointer; font-weight: 650; }
-.vl-references ul { margin: 12px 0 0; padding-left: 22px; }
-.vl-references li + li { margin-top: 8px; }
-.vl-references a { text-decoration: underline; text-underline-offset: 4px; }
 /* Footer */
 .vl-footer .vl-footer-row {
   display: flex;
@@ -396,9 +371,6 @@
   .vl-signin {
     display: none;
   }
-  .site-nav.open .vl-nav-signin {
-    display: block;
-  }
 }
 @media (max-width: 640px) {
   .vl-section {
@@ -429,16 +401,6 @@
 }
 .vl-topic.is-dark:focus-within {
   outline-color: #fff1e6;
-}
-
-/* Breathing room now that pricing follows the dark characters band. */
-.vl-dark + .pricing-section {
-  padding-top: 110px;
-}
-@media (max-width: 640px) {
-  .vl-dark + .pricing-section {
-    padding-top: 72px;
-  }
 }
 
 /* "Made for the feed" ribbon, above the three steps. */

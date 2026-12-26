@@ -23,7 +23,6 @@ export function SiteFooter({ loginUrl }: { loginUrl: string }) {
         <div>
           <h3>Watch and learn</h3>
           <Link href="/#examples">Watch explainer videos</Link>
-          <Link href="/#characters">Explore video formats</Link>
         </div>
         <div>
           <h3>Make a short</h3>
