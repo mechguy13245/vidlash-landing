@@ -25,7 +25,8 @@ const scriptPreview = [
   { tag: "COUNT", text: "Eight minus three is five." },
 ];
 
-export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; loginUrl: string }) {
+export default function Landing({ createUrl, signupUrl, loginUrl }: { createUrl: string; signupUrl: string; loginUrl: string }) {
+  const [menu, setMenu] = useState(false);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -36,9 +37,30 @@ export default function Landing({ signupUrl, loginUrl }: { signupUrl: string; lo
           <Link href="/" aria-label="VidLash home">
             <Logo />
           </Link>
-          <Link className="button button-small" href={signupUrl}>
-            Start creating
-          </Link>
+          <nav id="mobile-nav" className={menu ? "site-nav open" : "site-nav"} aria-label="Main navigation">
+            {[
+              ["#examples", "Examples"],
+              ["#how", "How it works"],
+              ["#pricing", "Pricing"],
+            ].map(([href, text]) => (
+              <a key={href} href={href} onClick={() => setMenu(false)}>{text}</a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <Link className="button button-small" href={createUrl}>
+              Start creating
+            </Link>
+            <button
+              type="button"
+              className="menu-button"
+              aria-label={menu ? "Close navigation" : "Open navigation"}
+              aria-expanded={menu}
+              aria-controls="mobile-nav"
+              onClick={() => setMenu(!menu)}
+            >
+              <Icon name={menu ? "close" : "menu"} />
+            </button>
+          </div>
         </header>
 
         <main id="main">

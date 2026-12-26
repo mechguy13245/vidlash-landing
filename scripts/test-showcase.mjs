@@ -57,9 +57,18 @@ try {
     await carousel.getByRole("button", {name: "Next Short"}).click();
     assert.equal(await video.getAttribute("src"), "/lesson-previews/pizza.mp4");
     const header = page.getByRole("banner");
-    assert.equal(await header.getByRole("link").count(), 2);
-    assert.equal(await header.getByRole("link", { name: "Start creating", exact: true }).count(), 1);
+    const start = header.getByRole("link", { name: "Start creating", exact: true });
+    const destination = new URL(await start.getAttribute("href"));
+    assert.equal(destination.pathname, "/");
+    assert.equal(destination.hash, "#new");
+    if (width < 400) await header.getByRole("button", { name: "Open navigation" }).click();
+    const nav = header.getByRole("navigation", { name: "Main navigation" });
+    for (const [label, href] of [["Examples", "#examples"], ["How it works", "#how"], ["Pricing", "#pricing"]]) {
+      assert.equal(await nav.getByRole("link", { name: label, exact: true }).getAttribute("href"), href);
+      assert.equal(await page.locator(href).count(), 1);
+    }
     assert.equal(await header.getByRole("link", { name: "Sign in", exact: true }).count(), 0);
+    if (width < 400) await header.getByRole("button", { name: "Close navigation" }).click();
     assert.equal(await page.getByText("Video format references", { exact: true }).count(), 0);
     assert.equal(await page.locator('a[href="/#characters"]').count(), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
