@@ -1293,3 +1293,42 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .hv-card { transition: none; }
 }
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+}
+.pricing-card-popular {
+  background: radial-gradient(ellipse at 92% 0%, #f4d9d0, transparent 62%), #fffaf2;
+}
+.pricing-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.pricing-card-content .pricing-includes {
+  margin-bottom: 22px;
+}
+.pricing-card-content .pricing-plan-button {
+  margin-top: auto;
+  min-height: 44px;
+}
+.pricing-plan-button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.pricing-card .pricing-plan-heading,
+.pricing-card .pricing-billing-note,
+.pricing-card .pricing-features {
+  min-height: 0;
+}
+.pricing-card .pricing-description {
+  min-height: 3.5em;
+  margin: 12px 0 18px;
+}
+@media (max-width: 700px) {
+  .pricing-card .pricing-description {
+    min-height: 0;
+  }
+}

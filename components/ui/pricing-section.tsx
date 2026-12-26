@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useReducedMotion, type Variants } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import {
+  ArrowRight,
   Check,
   Clapperboard,
   Film,
@@ -116,10 +117,9 @@ export default function PricingSection() {
                   <div className="pricing-plan-heading">
                     <h3>{plan.name}</h3>
                     {plan.popular && (
-                      <span className="pricing-popular">Featured plan</span>
+                      <span className="pricing-popular">Recommended</span>
                     )}
                   </div>
-                  <p className="pricing-description">{plan.description}</p>
                   <div
                     className="pricing-price"
                     aria-label={`${plan.name}: ${plan.monthly} US dollars per month`}
@@ -139,14 +139,9 @@ export default function PricingSection() {
                   <p className="pricing-billing-note">
                     {plan.credits.toLocaleString("en-US")} credits per month · USD
                   </p>
+                  <p className="pricing-description">{plan.description}</p>
                 </CardHeader>
                 <CardContent>
-                  <a
-                    className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
-                    href={`${APP_URL}/billing/start?plan=${plan.key}`}
-                   aria-label={`Get started with ${plan.name}`}>
-                    Get started
-                  </a>
                   <ul className="pricing-features">
                     {plan.features.map(({ text, icon: FeatureIcon }) => (
                       <li key={text}>
@@ -168,6 +163,13 @@ export default function PricingSection() {
                       ))}
                     </ul>
                   </div>
+                  <a
+                    className={`button pricing-plan-button ${plan.popular ? "" : "pricing-outline-button"}`}
+                    href={`${APP_URL}/billing/start?plan=${plan.key}`}
+                    aria-label={`Get started with ${plan.name}`}
+                  >
+                    Get started <ArrowRight size={16} aria-hidden="true" />
+                  </a>
                 </CardContent>
               </Card>
             </TimelineContent>
